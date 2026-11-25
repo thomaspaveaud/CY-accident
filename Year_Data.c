@@ -87,7 +87,7 @@ void affiche_tab_annee(int  tab[20][5]){
 	printf("\n En %d il y a eu %d accidents : \nils ont impliqués ; %d indemne👍, %d mort ⚰️ , %d blessé grave🩸 et %d blessé leger🤕.\n\n", année_choisie, tab[année_choisie-2005][0], tab[année_choisie-2005][1], tab[année_choisie-2005][2], tab[année_choisie-2005][3], tab[année_choisie-2005][4]);
 }
 
-**/
+/**
 A SUPPRIMER
 Fonction main temporaire pour tester le code de ce fichier
 **/
