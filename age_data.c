@@ -17,10 +17,10 @@ Chainon * insertDebut(InfoAge a, Chainon *p1){//insert un chainon au debut
     return p1;
 }
 
-InfoAge CreerInfoAge(int year,int birth){
+InfoAge CreerInfoAge(int annee,int naissance){
 //creer un InfoAge avec un age et le reste initialisé à 0
 	InfoAge info;
-	info.age=year-birth;
+	info.age=annee-naissance;
 	info.nb_femme=0;
 	info.nb_homme=0;
 	info.nb_autre=0;
@@ -40,10 +40,17 @@ Chainon * remplirListe(Chainon * liste){
 	char debut[1000]
 	fgets(debut,999,f);
 	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d,%d,%d",&annee,&b,&c,&d,&type;&g;&genre;&naissance;&j)==9){//on enregistre les valeurs du fichier
-				if (liste == NULL){
-					InfoAge a;
-					creationChainon(a);
-				}
+		if (liste == NULL){//si la liste chainée n'existe pas on la créer
+			InfoAge a;
+			creationChainon(a);
+		}
+		while(p!=NULL){
+			if(p->age==annee-naissance){
+				
+			}
+
+		}
+		
 	}
 	return liste;
 }
