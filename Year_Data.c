@@ -11,14 +11,29 @@ nombre le plus grand entre a et b ou a si a=b*/
 	}
 }
 
+int verifint(){            
+	//verifie les int
+    int d=0;
+    char c;
+    while(1){
+        if(scanf("%d%c", &d, &c) == 2 && c ==  '\n' ){ 
+            return d;
+        }
+        else{
+            printf("L entree n est pas valide, tape un entier :'\n'");
+            while ((c = getchar()) !=  '\n'  && c != EOF);
+        }
+    }
+}
+
 void affiche_tab_annee(int  tab[20][5]){
 /* Cet procedure permet d'afficher de manière lisible les information du tableau triée par année */	
 	int i = 100;
 	do{
-		printf("\nDe quelle année voulez vous afficher les stat (nous disposons des statistiques entre 				 2005 et 2024) : \n");
+		printf("\nDe quelle année voulez vous afficher les stat (nous disposons des statistiques entre 				 2005 et 2024) : ");
 		scanf("%d", &i);
 	}while(i<2005||i>2024);
-	printf("\n En %d il y a eu %d accident : \nils on impliqué ; %d indemne, %d mort, %d blessé grave et %d blessé leger.\n\n", i, tab[i-2005][0], tab[i-2005][1], tab[i-2005][2], tab[i-2005][3], tab[i-2005][4]);
+	printf("\n En %d il y a eu %d accident : \nils on impliqué ; %d indemne👍, %d mort ⚰️ , %d blessé grave🩸 et %d blessé leger🤕.\n\n", i, tab[i-2005][0], tab[i-2005][1], tab[i-2005][2], tab[i-2005][3], tab[i-2005][4]);
 }
 
 
