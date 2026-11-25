@@ -1,80 +1,111 @@
 #include "stockage.h"
 
-Chainon * creationChainon(InfoAge a){//cree un chainon
-	Chainon *n=malloc(sizeof(Chainon));
-	if(n==NULL){
+/**
+Crée un nouveau chaînon à partir d'une structure InfoAge.
+Paramètres: info (une structure InfoAge)
+**/
+Chainon * creationChainon(InfoAge info){
+	Chainon *n = malloc(sizeof(Chainon));
+	if (n == NULL){
 		exit(1);
 	}
-	n->elmt=a;
-	n->suivant=NULL;
+	n->elmt = info;
+	n->suivant = NULL;
 	return n;
 }
 
-Chainon * insertDebut(InfoAge a, Chainon *p1){//insert un chainon au debut
-    Chainon *n= creationChainon (a);
-    n->suivant= p1;
-    p1=n;
+/**
+Insert un nouveau chaînon au début d'une liste dynamique.
+Paramètres: info (une structure InfoAge), p1 (un pointeur vers un chaînon)
+**/
+Chainon * insertDebut(InfoAge info, Chainon *p1){
+    Chainon *n = creationChainon(info);
+    n->suivant = p1;
+    p1 = n;
     return p1;
 }
 
-InfoAge CreerInfoAge(int annee,int naissance){
-//creer un InfoAge avec un age et le reste initialisé à 0
+/**
+Crée une structure InfoAge et la retourne, avec l'âge initialisé et le reste des variables à 0.
+Paramètres: annee_actuelle et annee_de_naissance (avec lesquelles on calcule l'âge)
+**/
+InfoAge CreerInfoAge(int annee_actuelle,int annee_de_naissance){
 	InfoAge info;
-	info.age=annee-naissance;
-	info.nb_femme=0;
-	info.nb_homme=0;
-	info.nb_autre=0;
-	info.nb_pieton=0;
-	info.nb_passager=0;
-	info.nb_conducteur=0;
+	info.age = annee_actuelle - annee_de_naissance;
+	info.nb_femme = 0;
+	info.nb_homme = 0;
+	info.nb_autre = 0;
+	info.nb_pieton = 0;
+	info.nb_passager = 0;
+	info.nb_conducteur = 0;
 	return info;
 }
 
-InfoAge IncrementerInfoAge(InfoAge * info,int type,int genre){//incremente le chainon avec le genre et le type de personne
-	switch(type){//incremente le type
+/**
+Incrémente une structure InfoAge avec le genre et le type de personne, puis la retourne.
+Paramètres: info, type, genre
+**/
+InfoAge IncrementerInfoAge(InfoAge *info, int type, int genre){
+	
+	//incremente le type
+	switch(type){
 		case (1):
-		info.nb_conducteur++;
-		break;
-	case (2):
-		tinfo.nb_passager++;
-		break;
-	case (3):
-		info.nb_pieton++;
-		break;
+			info.nb_conducteur++;
+			break;
+		case (2):
+			tinfo.nb_passager++;
+			break;
+		case (3):
+			info.nb_pieton++;
+			break;
 	}
-	switch(genre){//incremente le genre
+
+	//incremente le genre
+	switch(genre){
 		case (1):
-		info.nb_homme++;
-		break;
-	case (2):
-		info.nb_femme++;
-		break;
-	default:
-		info.nb_autre++;
-		break;
+			info.nb_homme++;
+			break;
+		case (2):
+			info.nb_femme++;
+			break;
+		default:
+			info.nb_autre++;
+			break;
 	}
+	
 	return info;
 }
 	
-
+/**
+Lis le fichier, remplit la liste fournie avec les données et la renvoie.
+Paramètres: liste (la liste dynamique qu'on va remplir)
+**/
 Chainon * remplirListe(Chainon * liste){
-	int annee,b,c,d,type,g,genre,naissance,j; //cree des variable pour enregistrer les valeurs du fichier
+
+	// ***** Initialisation des variables *****
+	
+	int annee,b,c,d,type,g,genre,naissance,j; 
 	Chainon *p=liste;
+
+	// ****** Lecture du fichier et enregistrement des données dans la liste *****
+	
 	File *f=fopen("fichier_test.txt", "r");
 	char debut[1000]
 	fgets(debut,999,f);
-	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d,%d,%d",&annee,&b,&c,&d,&type;&g;&genre;&naissance;&j)==9){//on enregistre les valeurs du fichier
-		if (liste == NULL){//si la liste chainée n'existe pas on la créer
+	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d,%d,%d", &annee, &b, &c, &d, &type; &g; &genre; &naissance; &j) == 9){
+		if (liste == NULL){ //si la liste chainée n'existe pas on la crée
 			InfoAge a;
 			creationChainon(a);
 		}
-		while(p!=NULL){//parcours la liste pour voir si l'age est déja dedans
-			if(p->elmt->age==annee-naissance){//si l'age est deja dans la liste incremente infoage
-				IncrementerInfoAge(p->elmt,type,genre);
+
+		// On parcours la liste pour voir si l'age est déja dedans
+		while(p!=NULL){
+			if(p->elmt->age == annee - naissance){ //si l'age est deja dans la liste on incremente InfoAge
+				IncrementerInfoAge(p->elmt, type, genre);
 			}
-			p=p->suivant;
+			p = p->suivant;
 		}
-		//a faire: creer un chainon et l'inserer au bonne endroit dans la liste chainée
+		// A FAIRE : creer un chainon et l'inserer au bonne endroit dans la liste chainée
 		
 	}
 	return liste;
@@ -95,7 +126,10 @@ int nb_type_personne(chainon *,int annee){
 	return total;
 }
 
-
+/**
+A SUPPRIMER
+Fonction main temporaire pour tester le code.
+**/
 int main(){
 	File *f=fopen("fichier_test.txt", "r");
 	fclose(f);
