@@ -30,7 +30,31 @@ InfoAge CreerInfoAge(int annee,int naissance){
 	return info;
 }
 
-
+InfoAge IncrementerInfoAge(InfoAge * info,int type,int genre){//incremente le chainon avec le genre et le type de personne
+	switch(type){//incremente le type
+		case (1):
+		info.nb_conducteur++;
+		break;
+	case (2):
+		tinfo.nb_passager++;
+		break;
+	case (3):
+		info.nb_pieton++;
+		break;
+	}
+	switch(genre){//incremente le genre
+		case (1):
+		info.nb_homme++;
+		break;
+	case (2):
+		info.nb_femme++;
+		break;
+	default:
+		info.nb_autre++;
+		break;
+	}
+	return info;
+}
 	
 
 Chainon * remplirListe(Chainon * liste){
@@ -44,12 +68,13 @@ Chainon * remplirListe(Chainon * liste){
 			InfoAge a;
 			creationChainon(a);
 		}
-		while(p!=NULL){
-			if(p->age==annee-naissance){
-				
+		while(p!=NULL){//parcours la liste pour voir si l'age est déja dedans
+			if(p->elmt->age==annee-naissance){//si l'age est deja dans la liste incremente infoage
+				IncrementerInfoAge(p->elmt,type,genre);
 			}
-
+			p=p->suivant;
 		}
+		//a faire: creer un chainon et l'inserer au bonne endroit dans la liste chainée
 		
 	}
 	return liste;
