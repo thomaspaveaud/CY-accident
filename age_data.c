@@ -27,7 +27,7 @@ InfoAge CreerInfoAge(int year,int birth){
 	info.nb_pieton=0;
 	info.nb_passager=0;
 	info.nb_conducteur=0;
-	return Info;
+	return info;
 }
 
 
