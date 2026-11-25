@@ -77,7 +77,7 @@ InfoAge IncrementerInfoAge(InfoAge *info, int type, int genre){
 }
 	
 /**
-Lis le fichier, remplit la liste fournie avec les données et la renvoie.
+Lit le fichier, remplit la liste fournie avec les données et la renvoie.
 Paramètres: liste (la liste dynamique qu'on va remplir)
 **/
 Chainon * remplirListe(Chainon * liste){
@@ -95,7 +95,7 @@ Chainon * remplirListe(Chainon * liste){
 	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d,%d,%d", &annee, &b, &c, &d, &type; &g; &genre; &naissance; &j) == 9){
 		if (liste == NULL){ //si la liste chainée n'existe pas on la crée
 			InfoAge a;
-			creationChainon(a);
+			liste = creationChainon(a);
 		}
 
 		// On parcours la liste pour voir si l'age est déja dedans
@@ -107,10 +107,14 @@ Chainon * remplirListe(Chainon * liste){
 		}
 		// A FAIRE : creer un chainon et l'inserer au bonne endroit dans la liste chainée
 		
+		
 	}
 	return liste;
 }
 
+/**
+!!! Déjà créée dans YEAR_DATA.c, l'importer pour ne pas avoir à la définir 2 fois
+**/
 int max2int(int a,int b){
 	if(a>b){
 		return a;
