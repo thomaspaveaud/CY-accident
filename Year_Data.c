@@ -11,12 +11,16 @@ nombre le plus grand entre a et b ou a si a=b*/
 	}
 }
 
-void affiche_tab(int  tab[20][5]){
+void affiche_tab_annee(int  tab[20][5]){
 /* Cet procedure permet d'afficher de manière lisible les information du tableau triée par année */	
-	for (int i= 0; i<20; i++){
-		printf("\n En %d il y a eu %d accident : \nils on impliqué ; %d indemne, %d mort, %d blessé grave et %d blessé leger.\n\n", i+2005, tab[i][0], tab[i][1], tab[i][2], tab[i][3], tab[i][4]);
-	}
+	int i = 100;
+	do{
+		printf("\nDe quelle année voulez vous afficher les stat (nous disposons des statistiques entre 				 2005 et 2024) : \n");
+		scanf("%d", &i);
+	}while(i<2005||i>2024);
+	printf("\n En %d il y a eu %d accident : \nils on impliqué ; %d indemne, %d mort, %d blessé grave et %d blessé leger.\n\n", i, tab[i-2005][0], tab[i-2005][1], tab[i-2005][2], tab[i-2005][3], tab[i-2005][4]);
 }
+
 
 void telecharge_fichier(int tab[20][5]){
 /* Cet procedure permet de telechrger les donné du fichier sous forme d'un tableau.*/
@@ -60,10 +64,12 @@ void telecharge_fichier(int tab[20][5]){
 int main(){
 	int tab[20][5];
 	telecharge_fichier(tab);
-	affiche_tab(tab);
+	affiche_tab_annee(tab);
 	
 	
 	
 	return 0;
 }
+
+
 

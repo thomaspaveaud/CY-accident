@@ -3,6 +3,7 @@
 
 
 int max (int a, int b);
-void affiche_tab( int  tab[20][5]);
+void affiche_tab_annee( int  tab[20][5]);
+
 
 
