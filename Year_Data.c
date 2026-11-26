@@ -34,7 +34,7 @@ int verifint(){
 }
 
 
-void telecharge_fichier(int tab[20][5]){
+void telecharge_fichier(int tab[20][5], char * nom){
 	/**
 	Telecharge les données du fichier sous la forme d'un tableau.
 	Paramètres: tab (un tableau de tableaux d'entiers)
@@ -46,7 +46,7 @@ void telecharge_fichier(int tab[20][5]){
 		}
 	}
 	
-	FILE *f=fopen("cy_crash_tech_big_shuffled.csv", "r");
+	FILE *f=fopen(nom, "r");
 	if(f == NULL){
 		exit(1);
 	}
@@ -92,9 +92,3 @@ void affiche_tab_annee(int  tab[20][5]){
 }
 
 
-int main(){
-	int tab[20][5];
-	telecharge_fichier(tab);
-	affiche_tab_annee(tab);
-	return 0;
-}
