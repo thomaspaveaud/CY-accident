@@ -134,8 +134,8 @@ Chainon * remplirListe(Chainon * liste){
 void afficheListe(Chainon *pliste){
     Chainon *p1=pliste;
     while(p1!=NULL){
-		printf("\nPour les personne de %d ans : \n il ya %d homme \n il ya %d femme \n il ya %d genre inconnu\n il ya %d conducteur \n il ya %d passager \n il ya %d pietont \n \n", p1->infoage.age, p1->infoage.nb_homme, p1->infoage.nb_femme, p1->infoage.nb_non, tab[annee_choisie-2005][4]);
-        printf("%c\n", p1->elmt);
+		printf("\nPour les personne de %d ans : \n il ya %d homme \n il ya %d femme \n il ya %d genre inconnu\n \n", p1->infoage.age, p1->infoage.nb_homme, p1->infoage.nb_femme, p1->infoage.nb_genre_inconnu);
+        printf("il ya %d conducteur \n il ya %d passager \n il ya %d pietont \n \n", p1->infoage.nb_conducteur, p1->infoage.nb_passager, p1->infoage.pietont);
         p1=p1->suivant;
     }
 }
