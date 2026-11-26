@@ -131,24 +131,6 @@ void afficheListe(Chainon *pliste){
 }
 
 /**
-!!! Déjà créée dans YEAR_DATA.c, l'importer pour ne pas avoir à la définir 2 fois
-**/
-int max2int(int a,int b){
-	if(a>b){
-		return a;
-	}
-	else{
-		return b;
-	}
-}
-
-int nb_type_personne(chainon *,int annee){
-	int total;
-	
-	return total;
-}
-
-/**
 A SUPPRIMER
 Fonction main temporaire pour tester le code.
 **/
