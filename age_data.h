@@ -1,5 +1,5 @@
 #include<stdio.h>
-
+#include<stlib.h>
 /**
 Structure qui contient l'âge, le genre et le type d'une personne.
 **/
@@ -22,10 +22,11 @@ typedef struct chainon {
 } Chainon;
 
 Chainon * creationChainon(InfoAge info);
-Chainon * insertDebut(InfoAge info, Chainon *p1);
 InfoAge CreerInfoAge(int annee_actuelle,int annee_de_naissance);
 InfoAge IncrementerInfoAge(InfoAge *info, int type, int genre);
+Chainon* insertInfoAge(int anne, int naissance, Chainon *liste);
 Chainon * remplirListe(Chainon * liste);
+void afficheListe(Chainon *pliste);
 int max2int(int a,int b); // A SUPPRIMER (déjà créée dans YEAR_DATA.c, l'importer au lieu de la réécrire)
 int nb_type_personne(chainon *,int annee);
 int main(); // A SUPPRIMER (fonction main temporaire pour tester le code)
