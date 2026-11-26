@@ -1,10 +1,11 @@
 #include "Year_Data.h"
 
-/**
-Renvoie le max entre deux entiers.
-Paramètres: a et b (les deux entiers à comparer)
-**/
-int max(int a, int b){	
+
+int max(int a, int b){
+	/**
+	Renvoie le max entre deux entiers.
+	Paramètres: a et b (les deux entiers à comparer)
+	**/	
 	if (a >= b){
 		return a;
 	}
@@ -13,11 +14,12 @@ int max(int a, int b){
 	}
 }
 
-/**
-Demande à l'utilisateur de saisir un entier, s'assure de la validité de la saisie puis le renvoie.
-Paramètres: Aucun
-**/
+
 int verifint(){
+	/**
+	Demande à l'utilisateur de saisir un entier, s'assure de la validité de la saisie puis le renvoie.
+	Paramètres: Aucun
+	**/
     int d=0;
     char c;
     while(1){
@@ -25,17 +27,18 @@ int verifint(){
             return d;
         }
         else{
-            printf("L entree n est pas valide, tape un entier :'\n'");
+            printf("L'entree n'est pas valide, tape un entier :\n'");
             while ((c = getchar()) !=  '\n'  && c != EOF);
         }
     }
 }
 
-/**
-Telecharge les données du fichier sous la forme d'un tableau.
-Paramètres: tab (un tableau de tableaux d'entiers)
-**/
+
 void telecharge_fichier(int tab[20][5]){
+	/**
+	Telecharge les données du fichier sous la forme d'un tableau.
+	Paramètres: tab (un tableau de tableaux d'entiers)
+	**/
 	int year, b, c, d, e, g, h, i, j;
 	for (int k = 0; k<20; k++){
 		for (int l = 0; l<5; l++){
@@ -69,34 +72,29 @@ void telecharge_fichier(int tab[20][5]){
 	fclose(f);
 }
 
-/**
-Affiche de manière lisible les informations du tableau trié par année.
-Paramètres: tab (le tableau qui contient les données)
-			- tab["année"][0] => nombre d'accidents
-			- tab["année"][1] => nombre de personnes indemnes impliquées
-			- tab["année"][2] => nombre de personnes mortes impliquées
-			- tab["année"][3] => nombre de blessés graves impliqués
-			- tab["année"][4] => nombre de blessés légers impliqués
-**/
+
 void affiche_tab_annee(int  tab[20][5]){
-	int année_choisie = 0;
+	/**
+	Affiche de manière lisible les informations du tableau trié par année.
+	Paramètres: tab (le tableau qui contient les données)
+		- tab["année"][0] => nombre d'accidents
+		- tab["année"][1] => nombre de personnes indemnes impliquées
+		- tab["année"][2] => nombre de personnes mortes impliquées
+		- tab["année"][3] => nombre de blessés graves impliqués
+		- tab["année"][4] => nombre de blessés légers impliqués
+	**/
+	int annee_choisie = 0;
 	do {
 		printf("\nDe quelle année voulez vous afficher les stat (nous disposons des statistiques entre 				 2005 et 2024) : ");
-		scanf("%d", &année_choisie);
-	} while ( année_choisie < 2005 || année_choisie > 2024 );
-	printf("\n En %d il y a eu %d accidents : \nils ont impliqués ; %d indemne👍, %d mort ⚰️ , %d blessé grave🩸 et %d blessé leger🤕.\n\n", année_choisie, tab[année_choisie-2005][0], tab[année_choisie-2005][1], tab[année_choisie-2005][2], tab[année_choisie-2005][3], tab[année_choisie-2005][4]);
+		annee_choisie = verifint();
+	} while ( annee_choisie < 2005 || annee_choisie > 2024 );
+	printf("\n En %d il y a eu %d accidents : \nils ont impliqués ; %d indemne👍, %d mort ⚰️ , %d blessé grave🩸 et %d blessé leger🤕.\n\n", annee_choisie, tab[annee_choisie-2005][0], tab[annee_choisie-2005][1], tab[annee_choisie-2005][2], tab[annee_choisie-2005][3], tab[annee_choisie-2005][4]);
 }
 
-/**
-A SUPPRIMER
-Fonction main temporaire pour tester le code de ce fichier
-**/
+
 int main(){
 	int tab[20][5];
 	telecharge_fichier(tab);
 	affiche_tab_annee(tab);
 	return 0;
 }
-
-
-
