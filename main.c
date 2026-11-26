@@ -29,7 +29,7 @@ int main(int argc, char *argv[]){
 	
 	if (argv[1] = strcmp("YEAR_DATA")){
 		printf("\n Bonjour vous venez d'arriver dans le mode 'Year_Data'\n");
-		affiche_ascii_art(ascii_art_gen.txt);
+		affiche_ascii_art("ascii_art_annee.txt");
 		int tab[20][5];
 		telecharge_fichier(tab, argv[2]);
 		affiche_tab_annee(tab);
