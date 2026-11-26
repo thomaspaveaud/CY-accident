@@ -27,7 +27,7 @@ int verifint(){
             return d;
         }
         else{
-            printf("L'entree n'est pas valide, tape un entier :\n'");
+            printf("L'entree n'est pas valide, tape un entier :\n");
             while ((c = getchar()) !=  '\n'  && c != EOF);
         }
     }
@@ -88,7 +88,7 @@ void affiche_tab_annee(int  tab[20][5]){
 		printf("\nDe quelle année voulez vous afficher les stat (nous disposons des statistiques entre 				 2005 et 2024) : ");
 		annee_choisie = verifint();
 	} while ( annee_choisie < 2005 || annee_choisie > 2024 );
-	printf("\n En %d il y a eu %d accidents : \nils ont impliqués ; %d indemne👍, %d mort ⚰️ , %d blessé grave🩸 et %d blessé leger🤕.\n\n", annee_choisie, tab[annee_choisie-2005][0], tab[annee_choisie-2005][1], tab[annee_choisie-2005][2], tab[annee_choisie-2005][3], tab[annee_choisie-2005][4]);
+	printf("\nEn %d il y a eu %d accidents : \nils ont impliqués ;\n - %d indemne👍, \n - %d mort ⚰️ , \n - %d blessé grave🩸, \n - %d blessé leger🤕.\n\n", annee_choisie, tab[annee_choisie-2005][0], tab[annee_choisie-2005][1], tab[annee_choisie-2005][2], tab[annee_choisie-2005][3], tab[annee_choisie-2005][4]);
 }
 
 
