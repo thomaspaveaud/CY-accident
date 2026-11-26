@@ -78,25 +78,20 @@ InfoAge IncrementerInfoAge(InfoAge info, int type, int genre){
 
 Chainon* insertInfoAge(int anne, int naissance, Chainon *liste){
 	Chainon *n=creationChainon(CreerInfoAge(annee,naissance));
-	if (liste == NULL){
-		return n;
+	Chainon *p1=liste;
+	Chainon *p=liste;
+	while (p1->suivant!=NULL && p1->suivant->elmt->age < n->elmt->age){
+		p1=p1->suivant;
+	}
+	if (p1->suivant!=NULL){
+		p=p1->suivant;
+		p1->suivant=n;
+		n=p;
 	}
 	else{
-		Chainon *p1=liste;
-		Chainon *p=liste;
-		while (p1->suivant!=NULL && p1->suivant->elmt->age < n->elmt->age){
-			p1=p1->suivant;
-			if (p1->suivant!=NULL){
-				p=p1->suivant;
-				p1->suivant=n;
-				n=p;
-			}
-			else{
-				p1->suivant=n;
-			}
-		}
-		return liste;
+		p1->suivant=n;
 	}
+		return liste;
 }
 	
 /**
@@ -130,7 +125,7 @@ Chainon * remplirListe(Chainon * liste){
 		}
 		// A FAIRE : creer un chainon et l'inserer au bonne endroit dans la liste chainée
 		
-		creationChainon(CreerInfoAge(annee,naissance));
+		insertInfoAge(annee,naissance,liste);
 		
 	}
 	return liste;
