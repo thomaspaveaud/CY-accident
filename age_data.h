@@ -7,7 +7,7 @@ typedef struct{
     int age;
     int nb_femme;
     int nb_homme;
-    int nb_autre;
+    int nb_genre_inconnu;
     int nb_pieton;
     int nb_passager;
     int nb_conducteur;
