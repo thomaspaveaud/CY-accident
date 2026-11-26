@@ -16,3 +16,9 @@ typedef struct voiture{
    struct voiture*suivant;
 }Voiture; 
 
+typedef struct accident{
+   struct accident*fg;
+   struct accident *fd;
+   int hauteur;
+   int info_accident;//**nombre qui contient collision_id+année de l'accident**//
+}Accident; 
