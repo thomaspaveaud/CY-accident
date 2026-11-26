@@ -14,16 +14,6 @@ Chainon * creationChainon(InfoAge info){
 	return n;
 }
 
-/**
-Insert un nouveau chaînon au début d'une liste dynamique.
-Paramètres: info (une structure InfoAge), p1 (un pointeur vers un chaînon)
-**/
-Chainon * insertDebut(InfoAge info, Chainon *p1){
-    Chainon *n = creationChainon(info);
-    n->suivant = p1;
-    p1 = n;
-    return p1;
-}
 
 /**
 Crée une structure InfoAge et la retourne, avec l'âge initialisé et le reste des variables à 0.
