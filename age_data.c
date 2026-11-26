@@ -131,6 +131,14 @@ Chainon * remplirListe(Chainon * liste){
 	return liste;
 }
 
+void afficheListe(Chainon *pliste){
+    Chainon *p1=pliste;
+    while(p1!=NULL){
+        printf("%c\n", p1->elmt);
+        p1=p1->suivant;
+    }
+}
+
 /**
 !!! Déjà créée dans YEAR_DATA.c, l'importer pour ne pas avoir à la définir 2 fois
 **/
