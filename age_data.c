@@ -19,7 +19,7 @@ Chainon * creationChainon(InfoAge info){
 Crée une structure InfoAge et la retourne, avec l'âge initialisé et le reste des variables à 0.
 Paramètres: annee_actuelle et annee_de_naissance (avec lesquelles on calcule l'âge)
 **/
-InfoAge CreerInfoAge(int annee_actuelle,int annee_de_naissance){
+InfoAge creerInfoAge(int annee_actuelle,int annee_de_naissance){
 	InfoAge info;
 	info.age = annee_actuelle - annee_de_naissance;
 	info.nb_femme = 0;
@@ -35,8 +35,7 @@ InfoAge CreerInfoAge(int annee_actuelle,int annee_de_naissance){
 Incrémente une structure InfoAge avec le genre et le type de personne, puis la retourne.
 Paramètres: info, type, genre
 **/
-InfoAge IncrementerInfoAge(InfoAge info, int type, int genre){
-	
+InfoAge incrementerInfoAge(InfoAge info, int type, int genre){
 	//incremente le type
 	switch(type){
 		case (1):
@@ -65,12 +64,12 @@ InfoAge IncrementerInfoAge(InfoAge info, int type, int genre){
 	
 	return info;
 }
-
-Chainon* insertInfoAge(int anne, int naissance, Chainon *liste){
-	Chainon *n=creationChainon(CreerInfoAge(annee,naissance));
+/*
+Chainon* insertInfoAge(int annee, int naissance, Chainon *liste){
+	Chainon *n=creationChainon(creerInfoAge(annee,naissance));
 	Chainon *p1=liste;
 	Chainon *p=liste;
-	while (p1->suivant!=NULL && p1->suivant->elmt->age < n->elmt->age){
+	while (p1->suivant!=NULL && p1->suivant->elmt.age < n->elmt.age){
 		p1=p1->suivant;
 	}
 	if (p1->suivant!=NULL){
@@ -83,7 +82,7 @@ Chainon* insertInfoAge(int anne, int naissance, Chainon *liste){
 	}
 		return liste;
 }
-	
+*/
 /**
 Lit le fichier, remplit la liste fournie avec les données et la renvoie.
 Paramètres: liste (la liste dynamique qu'on va remplir)
@@ -97,26 +96,40 @@ Chainon * remplirListe(Chainon * liste){
 
 	// *****Lecture du fichier et enregistrement des données dans la liste *****
 	
-	File *f=fopen("fichier_test.txt", "r");
-	char debut[1000]
+	FILE *f=fopen("test.csv", "r");
+	if(f == NULL){
+		exit(1);
+	}
+	char debut[1000];
 	fgets(debut,999,f);
-	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d,%d,%d", &annee, &b, &c, &d, &type; &g; &genre; &naissance; &j) == 9){
-		if (liste == NULL){ //si la liste chainée n'existe pas on la crée
-			InfoAge a;
+	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &b, &c, &d, &type, &g, &genre, &naissance, &j) == 9){
+	printf(" BONJOUR\n");
+		if (liste == NULL){ //si la liste chainee n'existe pas on la cree
+			InfoAge a=creerInfoAge(annee,naissance);
 			liste = creationChainon(a);
+			liste=incrementerInfoAge(creerInfoAge(annee,naissance),type,genre)
+			return liste;
+			
 		}
-
-		// On parcours la liste pour voir si l'age est déja dedans
-		while(p!=NULL){
-			if(p->elmt->age == annee - naissance){ //si l'age est deja dans la liste on incremente InfoAge
-				IncrementerInfoAge(p->elmt, type, genre);
-			}
-			p = p->suivant;
+		Chainon *p1=liste;
+		Chainon *p=liste;
+		printf("a2");
+		while (p1->suivant!=NULL && p1->suivant->elmt.age < annee-naissance){//parcous la liste chainé qui correspond a l'age
+			p1=p1->suivant;
 		}
-		// A FAIRE : creer un chainon et l'inserer au bonne endroit dans la liste chainée
-		
-		insertInfoAge(annee,naissance,liste);
-		
+		if (p1->suivant!=NULL){//si le chainon n'existe pas mais ne doit pas etre le dernier chainon, cree un chainon et l'insert dans la liste
+			Chainon *n=creationChainon(creerInfoAge(annee,naissance));
+			p=p1->suivant;
+			p1->suivant=n;
+			n=p;
+		}
+		else if (p1->suivant==NULL){//sinon si l'age existe deja, incremente le chainon deja existant
+			Chainon *n=creationChainon(creerInfoAge(annee,naissance));
+			p1->suivant=n;
+		}
+		else{ //sinon insert le chainon a la fin
+			p1->suivant->elmt=incrementerInfoAge(creerInfoAge(annee,naissance),type,genre);
+		}
 	}
 	return liste;
 }
@@ -124,8 +137,8 @@ Chainon * remplirListe(Chainon * liste){
 void afficheListe(Chainon *pliste){
     Chainon *p1=pliste;
     while(p1!=NULL){
-		printf("\nPour les personne de %d ans : \n il ya %d homme \n il ya %d femme \n il ya %d genre inconnu\n \n", p1->infoage.age, p1->infoage.nb_homme, p1->infoage.nb_femme, p1->infoage.nb_genre_inconnu);
-        printf("il ya %d conducteur \n il ya %d passager \n il ya %d pietont \n \n", p1->infoage.nb_conducteur, p1->infoage.nb_passager, p1->infoage.pietont);
+		printf("\nPour les personne de %d ans : \n il ya %d homme \n il ya %d femme \n il ya %d genre inconnu\n \n", p1->elmt.age, p1->elmt.nb_homme, p1->elmt.nb_femme, p1->elmt.nb_genre_inconnu);
+        printf("il ya %d conducteur \n il ya %d passager \n il ya %d pietont \n \n", p1->elmt.nb_conducteur, p1->elmt.nb_passager, p1->elmt.nb_pieton);
         p1=p1->suivant;
     }
 }
@@ -135,7 +148,11 @@ A SUPPRIMER
 Fonction main temporaire pour tester le code.
 **/
 int main(){
-	File *f=fopen("fichier_test.txt", "r");
-	fclose(f);
+	//printf("a3");
+	Chainon *pliste=NULL;
+	pliste=remplirListe(pliste);
+	afficheListe(pliste);
+	//FILE *f=fopen("fichier_test.txt", "r");
+	//fclose(f);
 	return 0;
 }
