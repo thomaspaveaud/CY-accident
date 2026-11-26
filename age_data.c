@@ -1,4 +1,4 @@
-#include "stockage.h"
+#include "age_data.h"
 
 /**
 Crée un nouveau chaînon à partir d'une structure InfoAge.
