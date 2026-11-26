@@ -34,7 +34,7 @@ InfoAge CreerInfoAge(int annee_actuelle,int annee_de_naissance){
 	info.age = annee_actuelle - annee_de_naissance;
 	info.nb_femme = 0;
 	info.nb_homme = 0;
-	info.nb_genre_inconnue = 0;
+	info.nb_genre_inconnu = 0;
 	info.nb_pieton = 0;
 	info.nb_passager = 0;
 	info.nb_conducteur = 0;
@@ -69,7 +69,7 @@ InfoAge IncrementerInfoAge(InfoAge info, int type, int genre){
 			info.nb_femme++;
 			break;
 		default:
-			info.nb_genre_inconnue++;
+			info.nb_genre_inconnu++;
 			break;
 	}
 	
@@ -134,7 +134,7 @@ Chainon * remplirListe(Chainon * liste){
 void afficheListe(Chainon *pliste){
     Chainon *p1=pliste;
     while(p1!=NULL){
-		printf("\nPour les personne de %d ans : \n il ya %d homme \n il ya %d femme \n il ya %d genre non renseigné \n il ya %d conducteur \n il ya %d passager \n il ya %d pietont \n \n", p1->infoage.age, p1->infoage.nb_homme, p1->infoage.nb_femme, p1->infoage.nb_non, tab[annee_choisie-2005][4]);
+		printf("\nPour les personne de %d ans : \n il ya %d homme \n il ya %d femme \n il ya %d genre inconnu\n il ya %d conducteur \n il ya %d passager \n il ya %d pietont \n \n", p1->infoage.age, p1->infoage.nb_homme, p1->infoage.nb_femme, p1->infoage.nb_non, tab[annee_choisie-2005][4]);
         printf("%c\n", p1->elmt);
         p1=p1->suivant;
     }
