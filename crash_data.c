@@ -74,12 +74,15 @@ Accident* insertionAVL(Accident* a, unsigned long long cle, int* h, Accident** t
         *h = 1;
         *trouve = creerAccident(cle);
         return *trouve;
-    } else if (cle < a->info_accident) {
+    } 
+    else if (cle < a->info_accident) {
         a->fg = insertionAVL(a->fg, cle, h, trouve);
         *h = -*h;
-    } else if (cle > a->info_accident) {
+    } 
+    else if (cle > a->info_accident) {
         a->fd = insertionAVL(a->fd, cle, h, trouve);
-    } else {
+    } 
+    else {
         *h = 0;
         *trouve = a;
         return a;
