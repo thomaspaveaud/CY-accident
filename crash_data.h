@@ -11,7 +11,8 @@ typedef struct victime{
 
 typedef struct voiture{
    char vehicule_id[4];
-   int trajet;//**-1:non rensegnier,1:domi-trav,2:domi-ecole,3:course,4:professionnel,5:loisirs,6:autre**//
+   int trajet; //**-1:non rensegnier,1:domi-trav,2:domi-ecole,3:course,4:professionnel,5:loisirs,6:autre**//
+   Victime *victimes; // liste des victimes de cette voiture
    struct voiture *suivant;
 }Voiture; 
 
@@ -19,7 +20,9 @@ typedef struct accident{
    struct accident *fg;
    struct accident *fd;
    int hauteur;
-   int info_accident;//**nombre qui contient collision_id+année de l'accident**//
+   int annee; //année de l'accident
+   int info_accident; //**nombre qui contient collision_id de l'accident**//
+   Voiture *voitures; // liste des voitures de l'accident
 }Accident; 
 
 
