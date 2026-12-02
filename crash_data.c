@@ -1,4 +1,5 @@
 #include "crash_data.h"
+#include <string.h>
 
 Accident* creerAccident(int annee, int collision_id) {
     Accident* nouveau = malloc(sizeof(Accident));
