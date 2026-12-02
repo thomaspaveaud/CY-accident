@@ -29,6 +29,9 @@ typedef struct accident{
 
 
 Accident* creerAccident(int annee, int collision_id);
+Voiture* creerVoiture(char* id, int trajet);
+Voiture* chercherVoiture(Voiture* liste, char* id);
+Victime* creerVictime(int annee_naiss, int type_usager, int genre, int type_degat);
 Accident* rotationGauche(Accident* a);
 Accident* rotationDroite(Accident* a);
 Accident* rotationGaucheDouble(Accident* a);
