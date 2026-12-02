@@ -19,7 +19,7 @@ typedef struct voiture{
 typedef struct accident{
    struct accident *fg;
    struct accident *fd;
-   int hauteur;
+   int equilibre;
    int annee; //année de l'accident
    int info_accident; //**nombre qui contient collision_id de l'accident**//
    Voiture *voitures; // liste des voitures de l'accident
@@ -28,14 +28,17 @@ typedef struct accident{
 
 
 
-Accident* creerAccident(unsigned long long cle);
+Accident* creerAccident(int annee, int collision_id);
 Accident* rotationGauche(Accident* a);
 Accident* rotationDroite(Accident* a);
 Accident* rotationGaucheDouble(Accident* a);
 Accident* rotationDroiteDouble(Accident* a);
 Accident* equilibrerAVL(Accident* a);
-Accident* insertionAVL(Accident* a, unsigned long long cle, int* h, Accident** trouve);
-Accident* rechercheAVL(Accident* a, unsigned long long cle);
+int comparerAccident(int annee, int collision_id, Accident* a);
+Accident* insertionAVL(Accident* a, int annee, int collision_id, int *h);
+Accident* rechercheAVL(Accident* a, int annee, int collision_id);
+void libererVictimes(Victime* v);
+void libererVoitures(Voiture* v);
 void libererAVL(Accident* a);
 
 
