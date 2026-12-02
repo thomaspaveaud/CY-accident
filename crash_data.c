@@ -15,6 +15,50 @@ Accident* creerAccident(int annee, int collision_id) {
     return nouveau;
 }
 
+Voiture* creerVoiture(char* id, int trajet) {
+    if (strlen(id) > 3) { // vehicule_id ne peut faire que 3 caracteres
+        printf("Erreur : identifiant de vehicule trop long (%s)\n", id);
+        exit(1);
+    }
+    Voiture* nouveau = malloc(sizeof(Voiture));
+    if (nouveau == NULL) {
+        printf("Erreur : allocation memoire impossible\n");
+        exit(1);
+    }
+    strcpy(nouveau->vehicule_id, id);
+    nouveau->trajet = trajet;
+    nouveau->victimes = NULL;
+    nouveau->suivant = NULL;
+    return nouveau;
+}
+
+Voiture* chercherVoiture(Voiture* liste, char* id) {
+    /* Cherche une voiture par son identifiant dans la liste.
+    Renvoie la voiture trouvee, ou NULL si elle n'existe pas */
+    Voiture* courant = liste;
+    while (courant != NULL) {
+        if (strcmp(courant->vehicule_id, id) == 0) {
+            return courant;
+        }
+        courant = courant->suivant;
+    }
+    return NULL;
+}
+
+Victime* creerVictime(int annee_naiss, int type_usager, int genre, int type_degat) {
+    Victime* nouvelle = malloc(sizeof(Victime));
+    if (nouvelle == NULL) {
+        printf("Erreur : allocation memoire impossible\n");
+        exit(1);
+    }
+    nouvelle->annee_naiss = annee_naiss;
+    nouvelle->type_usager = type_usager;
+    nouvelle->genre = genre;
+    nouvelle->type_degat = type_degat;
+    nouvelle->suivant = NULL;
+    return nouvelle;
+}
+
 Accident* rotationGauche(Accident* a) {
     Accident* pivot = a->fd;
     a->fd = pivot->fg;
