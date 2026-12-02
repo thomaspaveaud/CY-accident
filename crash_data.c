@@ -2,6 +2,7 @@
 #include <string.h>
 
 Accident* creerAccident(int annee, int collision_id) {
+    /*creation d'un noeud de AVL accident*/
     Accident* nouveau = malloc(sizeof(Accident));
     if (nouveau == NULL) {
         printf("Erreur : allocation memoire impossible\n");
@@ -17,6 +18,7 @@ Accident* creerAccident(int annee, int collision_id) {
 }
 
 Voiture* creerVoiture(char* id, int trajet) {
+    /*creer d'un chainon voiture*/
     if (strlen(id) > 3) { // vehicule_id ne peut faire que 3 caracteres
         printf("Erreur : identifiant de vehicule trop long (%s)\n", id);
         exit(1);
@@ -47,6 +49,7 @@ Voiture* chercherVoiture(Voiture* liste, char* id) {
 }
 
 Victime* creerVictime(int annee_naiss, int type_usager, int genre, int type_degat) {
+    /*fonction qui creer un chaion victime et qui le retourne*/
     Victime* nouvelle = malloc(sizeof(Victime));
     if (nouvelle == NULL) {
         printf("Erreur : allocation memoire impossible\n");
@@ -60,6 +63,7 @@ Victime* creerVictime(int annee_naiss, int type_usager, int genre, int type_dega
     return nouvelle;
 }
 
+/** Fonctions qui permettent de trier les donnnees dans l'AVL*/
 Accident* rotationGauche(Accident* a) {
     Accident* pivot = a->fd;
     a->fd = pivot->fg;
@@ -178,8 +182,10 @@ Accident* rechercheAVL(Accident* a, int annee, int collision_id) {
     return a;
 }
 
+
+ /***on sépare la proceddure parce qu'on a pas que libére l'AVL a libérer mais aussi les structures**/
 void libererVictimes(Victime* v) {
-    /***on sépare la proceddure parce qu'on a pas que libére l'AVL a libérer mais aussi les structures**/
+  /**on libere la structure victime*/
     while (v != NULL) {
         Victime* tmp = v->suivant;
         free(v);
@@ -188,6 +194,7 @@ void libererVictimes(Victime* v) {
 }
 
 void libererVoitures(Voiture* v) {
+    /*on libere la structure voiture*/
     while (v != NULL) {
         Voiture* tmp = v->suivant;
         libererVictimes(v->victimes);
