@@ -1,16 +1,17 @@
 #include "crash_data.h"
 
-Accident* creerAccident(unsigned long long cle) {
+Accident* creerAccident(int annee, int collision_id) {
     Accident* nouveau = malloc(sizeof(Accident));
     if (nouveau == NULL) {
-        fprintf(stderr, "Erreur : allocation mémoire impossible\n");
-        exit(EXIT_FAILURE);
+        printf("Erreur : allocation memoire impossible\n");
+        exit(1);
     }
-    nouveau->info_accident = cle;
-    nouveau->voitures = NULL;
     nouveau->fg = NULL;
     nouveau->fd = NULL;
     nouveau->equilibre = 0;
+    nouveau->annee = annee;
+    nouveau->info_accident = collision_id;
+    nouveau->voitures = NULL;
     return nouveau;
 }
 
@@ -60,31 +61,54 @@ Accident* rotationDroiteDouble(Accident* a) {
 
 Accident* equilibrerAVL(Accident* a) {
     if (a->equilibre >= 2) {
-        if (a->fd->equilibre >= 0) return rotationGauche(a);
-        else return rotationGaucheDouble(a);
+        if (a->fd->equilibre >= 0){
+            return rotationGauche(a);
+        }
+        else {
+            return rotationGaucheDouble(a);
+        }
     } else if (a->equilibre <= -2) {
-        if (a->fg->equilibre <= 0) return rotationDroite(a);
-        else return rotationDroiteDouble(a);
+        if (a->fg->equilibre <= 0){ 
+            return rotationDroite(a);
+        }
+        else {
+            return rotationDroiteDouble(a);
+        }
     }
     return a;
 }
 
-Accident* insertionAVL(Accident* a, unsigned long long cle, int* h, Accident** trouve) {
+int comparerAccident(int annee, int collision_id, Accident* a) {
+    /* Compare (annee, collision_id) avec l'accident a. Sert à l'insertion dans l'AVL.
+    Renvoie -1 si plus petit, 1 si plus grand, 0 si c'est le meme accident */
+    if (annee < a->annee) {
+        return -1;
+    }
+    if (annee > a->annee) {
+        return 1;
+    }
+    if (collision_id < a->info_accident) {
+        return -1;
+    }
+    if (collision_id > a->info_accident) {
+        return 1;
+    }
+    return 0;
+}
+
+Accident* insertionAVL(Accident* a, int annee, int collision_id, int* h) {
     if (a == NULL) {
         *h = 1;
-        *trouve = creerAccident(cle);
-        return *trouve;
-    } 
-    else if (cle < a->info_accident) {
-        a->fg = insertionAVL(a->fg, cle, h, trouve);
+        return creerAccident(annee, collision_id);
+    }
+    int cmp = comparerAccident(annee, collision_id, a);
+    if (cmp < 0) {
+        a->fg = insertionAVL(a->fg, annee, collision_id, h);
         *h = -*h;
-    } 
-    else if (cle > a->info_accident) {
-        a->fd = insertionAVL(a->fd, cle, h, trouve);
-    } 
-    else {
+    } else if (cmp > 0) {
+        a->fd = insertionAVL(a->fd, annee, collision_id, h);
+    } else {
         *h = 0;
-        *trouve = a;
         return a;
     }
     if (*h != 0) {
@@ -96,29 +120,43 @@ Accident* insertionAVL(Accident* a, unsigned long long cle, int* h, Accident** t
     return a;
 }
 
-Accident* rechercheAVL(Accident* a, unsigned long long cle) {
-    while (a != NULL && a->info_accident != cle) {
-        if (cle < a->info_accident) a = a->fg;
-        else a = a->fd;
+Accident* rechercheAVL(Accident* a, int annee, int collision_id) {
+    if (a == NULL) {
+        return NULL;
+    }
+    int cmp = comparerAccident(annee, collision_id, a);
+    if (cmp < 0) {
+        return rechercheAVL(a->fg, annee, collision_id);
+    } else if (cmp > 0) {
+        return rechercheAVL(a->fd, annee, collision_id);
     }
     return a;
 }
 
+void libererVictimes(Victime* v) {
+    while (v != NULL) {
+        Victime* tmp = v->suivant;
+        free(v);
+        v = tmp;
+    }
+}
+
+void libererVoitures(Voiture* v) {
+    while (v != NULL) {
+        Voiture* tmp = v->suivant;
+        libererVictimes(v->victimes);
+        free(v);
+        v = tmp;
+    }
+}
+
 void libererAVL(Accident* a) {
-    if (a == NULL) return;
+    /* Libere tout l'arbre, parcours postfixe */
+    if (a == NULL) {
+        return;
+    }
     libererAVL(a->fg);
     libererAVL(a->fd);
-    Voiture* v = a->voitures;
-    while (v != NULL) {
-        Victime* vic = v->victimes;
-        while (vic != NULL) {
-            Victime* tmp = vic->suivant;
-            free(vic);
-            vic = tmp;
-        }
-        Voiture* tmpV = v->suivant;
-        free(v);
-        v = tmpV;
-    }
+    libererVoitures(a->voitures);
     free(a);
 }
