@@ -3,16 +3,16 @@
 
 typedef struct victime{
   int annee_naiss;
-  int type_usager; //**1:conducteur,2:passager,3:pieton**//
-  int genre; //**1:homme,2:femme, 3:non renseigné**//
-  int type_degat; //**1:indemne,2:tue,3:blessé grave,4:blessé leger***//
+  int type_usager; /*1:conducteur,2:passager,3:pieton*/
+  int genre; /*1:homme,2:femme, 3:non renseigné*/
+  int type_degat; /*1:indemne,2:tue,3:blessé grave,4:blessé leger*/
   struct victime *suivant;
 }Victime;
 
 typedef struct voiture{
    char vehicule_id[4];
-   int trajet; //**-1:non rensegnier,1:domi-trav,2:domi-ecole,3:course,4:professionnel,5:loisirs,6:autre**//
-   Victime *victimes; // liste des victimes de cette voiture
+   int trajet; /*-1:non rensegnier,1:domi-trav,2:domi-ecole,3:course,4:professionnel,5:loisirs,6:autre*/
+   Victime *victimes; /* liste des victimes de cette voiture */
    struct voiture *suivant;
 }Voiture; 
 
@@ -27,19 +27,24 @@ typedef struct accident{
 
 
 
-
+//Fonction de creation de structure 
 Accident* creerAccident(int annee, int collision_id);
 Voiture* creerVoiture(char* id, int trajet);
-Voiture* chercherVoiture(Voiture* liste, char* id);
 Victime* creerVictime(int annee_naiss, int type_usager, int genre, int type_degat);
+
+//Fonction gestion AVL
 Accident* rotationGauche(Accident* a);
 Accident* rotationDroite(Accident* a);
 Accident* rotationGaucheDouble(Accident* a);
 Accident* rotationDroiteDouble(Accident* a);
-Accident* equilibrerAVL(Accident* a);
-int comparerAccident(int annee, int collision_id, Accident* a);
 Accident* insertionAVL(Accident* a, int annee, int collision_id, int *h);
 Accident* rechercheAVL(Accident* a, int annee, int collision_id);
+Accident* equilibrerAVL(Accident* a);
+
+Voiture* chercherVoiture(Voiture* liste, char* id);
+int comparerAccident(int annee, int collision_id, Accident* a);
+
+//Fonction de fin de programme
 void libererVictimes(Victime* v);
 void libererVoitures(Voiture* v);
 void libererAVL(Accident* a);
