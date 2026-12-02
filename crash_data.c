@@ -178,7 +178,7 @@ Accident* rechercheAVL(Accident* a, int annee, int collision_id) {
 }
 
 void libererVictimes(Victime* v) {
-    /***on sépare la proceddure parce qu'on a pas que libére l'AVL a libérer mais aussi les structures**//
+    /***on sépare la proceddure parce qu'on a pas que libére l'AVL a libérer mais aussi les structures**/
     while (v != NULL) {
         Victime* tmp = v->suivant;
         free(v);
