@@ -102,39 +102,38 @@ Chainon * remplirListe(Chainon * liste){
 	}
 	char debut[1000];
 	fgets(debut,999,f);
-	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &b, &c, &d, &type, &g, &genre, &naissance, &j) == 9){
-		if (liste == NULL){ //si la liste chainee n'existe pas on la cree
+	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &b, &c, &d, &type, &g, &genre, &naissance, &j) == 9){//parcours le fichier jusqu'a la fin
+		if (liste == NULL){ //si la liste chainee n'existe pas on la cree et on incremente l'infoAge correspondant
 			InfoAge a=creerInfoAge(annee,naissance);
 			liste = creationChainon(a);
 			liste->elmt=incrementerInfoAge(creerInfoAge(annee,naissance),type,genre);
 			
 		}
 	else{
-	
-		if(liste->elmt.age>annee-naissance){
+		if(liste->elmt.age>annee-naissance){//si le chainon a rajouter est avant le premier chainon on le creer on l'insert au debut et on l'incremente
 			Chainon *n= creationChainon(creerInfoAge(annee,naissance));
 			n->elmt=incrementerInfoAge(creerInfoAge(annee,naissance),type,genre);
 			n->suivant= liste;
 			liste=n;
 		}
-		else{
+		else{//sinon on parcours la liste
 		Chainon *p1=liste;
 			while ((p1->suivant !=NULL) && (p1->suivant->elmt.age < annee-naissance)){//parcours la liste chainee pour trouver l'age
 				p1=p1->suivant;
 			}
-			if (p1->suivant!=NULL && p1->suivant->elmt.age==annee-naissance){
+			if (p1->suivant!=NULL && p1->suivant->elmt.age==annee-naissance){//si l'age existe deja on l'incremente
 				p1->suivant->elmt=incrementerInfoAge(p1->suivant->elmt,type,genre);
 			}
-			else{ //sinon
+			else{ //sinon on creer un nouveau chainon et on l'insert
 				Chainon *n=creationChainon(creerInfoAge(annee,naissance));
-				if (p1->suivant==NULL){
+				if (p1->suivant==NULL){//si c'est le plus grand chainon on l'ajoute a la fin
 					p1->suivant=n;
 				}
-				else{
+				else{//sinon on l'ajoute au milieu
 					n->suivant=p1->suivant;
 					p1->suivant=n;
 				}
-				n->elmt=incrementerInfoAge(creerInfoAge(annee,naissance),type,genre);
+				n->elmt=incrementerInfoAge(creerInfoAge(annee,naissance),type,genre);//et on l'incremente
 			}
 		}
 	}
@@ -155,6 +154,9 @@ void afficheListe(Chainon *pliste){
         p1=p1->suivant;
     }
 }
+
+
+
 
 /**
 A SUPPRIMER
