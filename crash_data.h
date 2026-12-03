@@ -1,5 +1,6 @@
 #define  CRASH_DATA_H
 #include <stdlib.h>
+#include <stdio.h>
 
 typedef struct victime{
   int annee_naiss;
