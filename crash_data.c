@@ -72,39 +72,30 @@ int min3(int a,int b, int c){return min(min(a,b),c);}
 
 
 Accident* rotationGauche(Accident* a) {
-    /*Foncyion qui sert a equilibrer l'avl si desequilibre a droite*/
+    /*Fonction qui sert a equilibrer l'avl si desequilibre a droite*/
+    int equilibreA, equilibrePivot;
     Accident* pivot = a->fd;
     a->fd = pivot->fg;
     pivot->fg = a;
-    int eqA = a->equilibre;
-    int eqP = pivot->equilibre;
-    int max = eqP;
-    if (max < 0) max = 0;
-    int min = eqA - 2;
-    if (min > eqA + eqP - 2) min = eqA + eqP - 2;
-    if (min > eqP - 1) min = eqP - 1;
-    a->equilibre = eqA - 1 - max;
-    pivot->equilibre = min;
-    a = pivot;
-    return a;
+    equilibreA = a->equilibre;
+    equilibrePivot = pivot->equilibre;
+    a->equilibre= equilibreA-max(equilibrePivot,0)-1;
+    pivot->equilibre = min3(equilibreA-2,equilibreA+equilibrePivot,equilibrePivot-1); 
+    return pivot;
 }
 
 Accident* rotationDroite(Accident* a) {
-     /*Foncyion qui sert a equilibrer l'avl si desequilibre a gauche */
+     /*Fonction qui sert a equilibrer l'avl si desequilibre a gauche */
+    int equilibreA,equilibrePivot;
     Accident* pivot = a->fg;
     a->fg = pivot->fd;
     pivot->fd = a;
-    int eqA = a->equilibre;
-    int eqP = pivot->equilibre;
-    int min = eqP;
-    if (min > 0) min = 0;
-    int max = eqA + 2;
-    if (max < eqA + eqP + 2) max = eqA + eqP + 2;
-    if (max < eqP + 1) max = eqP + 1;
-    a->equilibre = eqA + 1 - min;
-    pivot->equilibre = max;
-    a = pivot;
-    return a;
+    equilibreA = a->equilibre;
+    equilibrePivot = pivot->equilibre;
+    a->equilibre= equilibreA-min(equilibrePivot,0)+1;
+    pivot->equilibre=max3(???);
+  
+    return pivot;
 }
 
 Accident* rotationGaucheDouble(Accident* a) {
