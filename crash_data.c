@@ -80,7 +80,7 @@ Accident* rotationGauche(Accident* a) {
     equilibreA = a->equilibre;
     equilibrePivot = pivot->equilibre;
     a->equilibre= equilibreA-max(equilibrePivot,0)-1;
-    pivot->equilibre = min3(equilibreA-2,equilibreA+equilibrePivot,equilibrePivot-1); 
+    pivot->equilibre = min3(equilibreA-2,equilibreA+equilibrePivot-2,equilibrePivot-1); 
     return pivot;
 }
 
