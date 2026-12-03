@@ -90,46 +90,56 @@ Paramètres: liste (la liste dynamique qu'on va remplir)
 Chainon * remplirListe(Chainon * liste){
 
 	// ***** Initialisation des variables *****
-	
+	int test;
 	int annee,b,c,d,type,g,genre,naissance,j; 
 	Chainon *p=liste;
 
 	// *****Lecture du fichier et enregistrement des données dans la liste *****
 	
-	FILE *f=fopen("test.csv", "r");
+	FILE *f=fopen("cy_crash_tech_small_shuffled.csv", "r");
 	if(f == NULL){
 		exit(1);
 	}
 	char debut[1000];
 	fgets(debut,999,f);
 	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &b, &c, &d, &type, &g, &genre, &naissance, &j) == 9){
-	printf(" BONJOUR\n");
 		if (liste == NULL){ //si la liste chainee n'existe pas on la cree
 			InfoAge a=creerInfoAge(annee,naissance);
 			liste = creationChainon(a);
-			liste=incrementerInfoAge(creerInfoAge(annee,naissance),type,genre)
-			return liste;
+			liste->elmt=incrementerInfoAge(creerInfoAge(annee,naissance),type,genre);
 			
 		}
+	else{
+	
+		if(liste->elmt.age>annee-naissance){
+			Chainon *n= creationChainon(creerInfoAge(annee,naissance));
+			n->suivant= liste;
+			liste=n;
+		}
+		else{
 		Chainon *p1=liste;
-		Chainon *p=liste;
-		printf("a2");
-		while (p1->suivant!=NULL && p1->suivant->elmt.age < annee-naissance){//parcous la liste chainé qui correspond a l'age
-			p1=p1->suivant;
+			while ((p1->suivant !=NULL) && (p1->suivant->elmt.age < annee-naissance)){//parcours la liste chainee pour trouver l'age
+				p1=p1->suivant;
+			}
+			if (p1->suivant!=NULL && p1->suivant->elmt.age==annee-naissance){
+				p1->suivant->elmt=incrementerInfoAge(p1->suivant->elmt,type,genre);
+			}
+			else{ //sinon
+				Chainon *n=creationChainon(creerInfoAge(annee,naissance));
+				if (p1->suivant==NULL){
+					p1->suivant=n;
+				}
+				else{
+					n->suivant=p1->suivant;
+					p1->suivant=n;
+				}
+			}
 		}
-		if (p1->suivant!=NULL){//si le chainon n'existe pas mais ne doit pas etre le dernier chainon, cree un chainon et l'insert dans la liste
-			Chainon *n=creationChainon(creerInfoAge(annee,naissance));
-			p=p1->suivant;
-			p1->suivant=n;
-			n=p;
-		}
-		else if (p1->suivant==NULL){//sinon si l'age existe deja, incremente le chainon deja existant
-			Chainon *n=creationChainon(creerInfoAge(annee,naissance));
-			p1->suivant=n;
-		}
-		else{ //sinon insert le chainon a la fin
-			p1->suivant->elmt=incrementerInfoAge(creerInfoAge(annee,naissance),type,genre);
-		}
+	}
+	printf(" \n-------------------\n");
+	afficheListe(liste);
+	printf(" \n-------------------\n");
+	scanf("%d",&test);
 	}
 	return liste;
 }
@@ -148,10 +158,9 @@ A SUPPRIMER
 Fonction main temporaire pour tester le code.
 **/
 int main(){
-	//printf("a3");
 	Chainon *pliste=NULL;
 	pliste=remplirListe(pliste);
-	afficheListe(pliste);
+	//afficheListe(pliste);
 	//FILE *f=fopen("fichier_test.txt", "r");
 	//fclose(f);
 	return 0;
