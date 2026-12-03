@@ -34,7 +34,7 @@ int verifint(){
 }
 
 
-void lecture_fichier(int tab[20][5], char * nom){
+void lecture_fichier(int tab[20][5], char * nom_fichier){
 	/**
 	Telecharge les données du fichier sous la forme d'un tableau.
 	Paramètres: tab (un tableau de tableaux d'entiers)
@@ -46,7 +46,7 @@ void lecture_fichier(int tab[20][5], char * nom){
 		}
 	}
 	
-	FILE *f=fopen(nom, "r");
+	FILE *f=fopen(nom_fichier, "r");
 	if(f == NULL){
 		exit(1);
 	}
