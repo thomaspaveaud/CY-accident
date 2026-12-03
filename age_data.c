@@ -113,6 +113,7 @@ Chainon * remplirListe(Chainon * liste){
 	
 		if(liste->elmt.age>annee-naissance){
 			Chainon *n= creationChainon(creerInfoAge(annee,naissance));
+			n->elmt=incrementerInfoAge(creerInfoAge(annee,naissance),type,genre);
 			n->suivant= liste;
 			liste=n;
 		}
@@ -133,13 +134,15 @@ Chainon * remplirListe(Chainon * liste){
 					n->suivant=p1->suivant;
 					p1->suivant=n;
 				}
+				n->elmt=incrementerInfoAge(creerInfoAge(annee,naissance),type,genre);
 			}
 		}
 	}
 	printf(" \n-------------------\n");
 	afficheListe(liste);
 	printf(" \n-------------------\n");
-	scanf("%d",&test);
+	
+	//scanf("%d",&test);
 	}
 	return liste;
 }
