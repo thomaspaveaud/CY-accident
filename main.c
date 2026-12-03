@@ -26,20 +26,25 @@ void affiche_ascii_art(char * nom_fichier){
 int main(int argc, char *argv[]){
 	char * nom_fich = "ascii_art_gen.txt";
 	affiche_ascii_art(nom_fich);
+	if (argc != 3){
+		printf("\nIl n'y a pas le bon nombre d'argument : ERREUR\n");
+		affiche_ascii_art();
+		exit(5);
+	}
 	
-	if (argv[1] = strcmp("YEAR_DATA")){
+	if (0 == strcmp(argv[1], "YEAR_DATA")){
 		printf("\n Bonjour vous venez d'arriver dans le mode 'Year_Data'\n");
 		affiche_ascii_art("ascii_art_annee.txt");
 		int tab[20][5];
 		lecture_fichier(tab, argv[2]);
 		affiche_tab_annee(tab);
 	}
-	else if (argv[1] = strcmp("AGE_DATA")){
+	else if (0 == strcmp(argv[1],"AGE_DATA")){
 	/* Il faut remplir avec le main qui permet de lancer le mode "AGE_DATA"*/
 	
 	}
 	
-	else if (argv[1] = strcmp("CRASH_DATA")){
+	else if (0 == strcmp(argv[1],"CRASH_DATA")){
 	/* Il faut remplir avec le main qui permet de lancer le mode "CRASH_DATA"*/
 	
 	}
