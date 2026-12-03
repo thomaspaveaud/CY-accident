@@ -63,8 +63,16 @@ Victime* creerVictime(int annee_naiss, int type_usager, int genre, int type_dega
     return nouvelle;
 }
 
-/** Fonctions qui permettent de trier les donnnees dans l'AVL*/
+/** Fonctions qui permettent d'avoir le min et max, qui vont servir pour les rotation*/
+int max(int a,int b){return(a>b)?a:b;}
+int min(int a,int b){ return(a<b)?a:b;}
+int max3(int a,int b,int c){return max(max(a,b),c);}
+int min3(int a,int b, int c){return min(min(a,b),c);}
+
+
+
 Accident* rotationGauche(Accident* a) {
+    /*Foncyion qui sert a equilibrer l'avl si desequilibre a droite*/
     Accident* pivot = a->fd;
     a->fd = pivot->fg;
     pivot->fg = a;
@@ -82,6 +90,7 @@ Accident* rotationGauche(Accident* a) {
 }
 
 Accident* rotationDroite(Accident* a) {
+     /*Foncyion qui sert a equilibrer l'avl si desequilibre a gauche */
     Accident* pivot = a->fg;
     a->fg = pivot->fd;
     pivot->fd = a;
@@ -213,3 +222,4 @@ void libererAVL(Accident* a) {
     libererVoitures(a->voitures);
     free(a);
 }
+
