@@ -34,7 +34,7 @@ int verifint(){
 }
 
 
-void telecharge_fichier(int tab[20][5], char * nom){
+void lecture_fichier(int tab[20][5], char * nom){
 	/**
 	Telecharge les données du fichier sous la forme d'un tableau.
 	Paramètres: tab (un tableau de tableaux d'entiers)
