@@ -93,7 +93,7 @@ Accident* rotationDroite(Accident* a) {
     equilibreA = a->equilibre;
     equilibrePivot = pivot->equilibre;
     a->equilibre= equilibreA-min(equilibrePivot,0)+1;
-    pivot->equilibre=max3(???);
+    pivot->equilibre=max3(equilbreA+2,equilibreA+equilibrePivot+2,equilibrePivot+1);
   
     return pivot;
 }
