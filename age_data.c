@@ -15,10 +15,10 @@ Chainon * creationChainon(InfoAge info){
 }
 
 
-/**
+/*
 Crée une structure InfoAge et la retourne, avec l'âge initialisé et le reste des variables à 0.
 Paramètres: annee_actuelle et annee_de_naissance (avec lesquelles on calcule l'âge)
-**/
+*/
 InfoAge creerInfoAge(int annee_actuelle,int annee_de_naissance){
 	InfoAge info;
 	info.age = annee_actuelle - annee_de_naissance;

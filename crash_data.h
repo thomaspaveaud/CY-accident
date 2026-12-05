@@ -42,8 +42,10 @@ Accident* insertionAVL(Accident* a, int annee, int collision_id, int *h);
 Accident* rechercheAVL(Accident* a, int annee, int collision_id);
 Accident* equilibrerAVL(Accident* a);
 
+//Fonction de gestion des structure victime et voiture
 Voiture* chercherVoiture(Voiture* liste, char* id);
-int comparerAccident(int annee, int collision_id, Accident* a);
+int comparerAccident(int annee, int collision_id, Accident* a);*
+void ajouterVictime(Voiture* v, int annee_naiss, int type_usager, int genre, int type_degat);
 
 //Fonction de fin de programme
 void libererVictimes(Victime* v);

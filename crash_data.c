@@ -86,14 +86,14 @@ Accident* rotationGauche(Accident* a) {
 
 Accident* rotationDroite(Accident* a) {
      /*Fonction qui sert a equilibrer l'avl si desequilibre a gauche */
-    int equilibreA,equilibrePivot;
+    int equilibreA, equilibrePivot;
     Accident* pivot = a->fg;
     a->fg = pivot->fd;
     pivot->fd = a;
     equilibreA = a->equilibre;
     equilibrePivot = pivot->equilibre;
     a->equilibre= equilibreA-min(equilibrePivot,0)+1;
-    pivot->equilibre=max3(equilbreA+2,equilibreA+equilibrePivot+2,equilibrePivot+1);
+    pivot->equilibre=max3(equilibreA+2,equilibreA+equilibrePivot+2,equilibrePivot+1);
   
     return pivot;
 }
@@ -212,5 +212,19 @@ void libererAVL(Accident* a) {
     libererAVL(a->fd);
     libererVoitures(a->voitures);
     free(a);
+}
+
+
+
+void ajouterVictime(Voiture* v, int annee_naiss, int type_usager, int genre, int type_degat) {
+    /* Ajoute une victime à la liste des victimes du véhicule  */
+    if (v == NULL) {
+        printf("Erreur : pointeur voiture NULL lors de l'ajout d'une victime\n");
+        exit(1);
+    }
+    
+    Victime* nouvelle = creerVictime(annee_naiss, type_usager, genre, type_degat);
+    nouvelle->suivant = v->victimes;
+    v->victimes = nouvelle;
 }
 

@@ -1,0 +1,54 @@
+#include "Year_Data.h"
+
+void affiche_ascii_art(char * nom_fichier){
+	/*Cet fonction permet d'affiche les ASCII ART*/
+	
+	FILE *fichier = fopen(nom_fichier, "r");
+
+    int caractere;
+    if (fichier == NULL) {
+    printf("erreur ouverture \n");
+        exit(1);
+    }
+    caractere = fgetc(fichier);
+    
+	while (caractere != EOF) {
+        printf("%c", caractere);
+        caractere = fgetc(fichier);
+    }
+    fclose(fichier);
+}
+
+
+
+
+
+int main(int argc, char *argv[]){
+	char * nom_fich = "ascii_art_gen.txt";
+	affiche_ascii_art(nom_fich);
+	if (argc != 3){
+		printf("\nIl n'y a pas le bon nombre d'argument : ERREUR\n");
+		exit(5);
+	}
+	
+	if (0 == strcmp(argv[1], "YEAR_DATA")){
+		printf("\n Bonjour vous venez d'arriver dans le mode 'Year_Data'\n");
+		affiche_ascii_art("ascii_art_annee.txt");
+		int tab[20][5];
+		lecture_fichier(tab, argv[2]);
+		affiche_tab_annee(tab);
+	}
+	else if (0 == strcmp(argv[1],"AGE_DATA")){
+	/* Il faut remplir avec le main qui permet de lancer le mode "AGE_DATA"*/
+	
+	}
+	
+	else if (0 == strcmp(argv[1],"CRASH_DATA")){
+	/* Il faut remplir avec le main qui permet de lancer le mode "CRASH_DATA"*/
+	
+	}
+	
+	printf("\n\n");
+	affiche_ascii_art("ascii_art_noel.txt");
+	return 0;
+}
