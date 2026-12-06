@@ -44,7 +44,7 @@ Accident* equilibrerAVL(Accident* a);
 
 //Fonction de gestion des structure victime et voiture
 Voiture* chercherVoiture(Voiture* liste, char* id);
-int comparerAccident(int annee, int collision_id, Accident* a);*
+int comparerAccident(int annee, int collision_id, Accident* a);
 void ajouterVictime(Voiture* v, int annee_naiss, int type_usager, int genre, int type_degat);
 
 //Fonction de fin de programme
@@ -52,6 +52,10 @@ void libererVictimes(Victime* v);
 void libererVoitures(Voiture* v);
 void libererAVL(Accident* a);
 
+// Fonctions pour remplir l'AVL
+int estUnNombre(char* s);
+int lireEntier(char* s);
+Accident* chargerAVL(FILE* fichier);
 
 
 
