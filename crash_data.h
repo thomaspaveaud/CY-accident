@@ -56,6 +56,3 @@ void libererAVL(Accident* a);
 int estUnNombre(char* s);
 int lireEntier(char* s);
 Accident* chargerAVL(FILE* fichier);
-
-
-

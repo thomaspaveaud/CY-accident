@@ -369,4 +369,3 @@ Accident* chargerAVL(FILE* fichier) {
     }
     return racine;
 }
-
