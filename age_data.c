@@ -4,12 +4,12 @@
 Crée un nouveau chaînon à partir d'une structure InfoAge.
 Paramètres: info (une structure InfoAge)
 **/
-Chainon * creationChainon(InfoAge info){
+Chainon * creationChainon(int an){
 	Chainon *n = malloc(sizeof(Chainon));
 	if (n == NULL){
 		exit(1);
 	}
-	n->elmt = info;
+	n->age = an;
 	n->suivant = NULL;
 	return n;
 }
@@ -19,16 +19,23 @@ Chainon * creationChainon(InfoAge info){
 Crée une structure InfoAge et la retourne, avec l'âge initialisé et le reste des variables à 0.
 Paramètres: annee_actuelle et annee_de_naissance (avec lesquelles on calcule l'âge)
 */
-InfoAge creerInfoAge(int annee_actuelle,int annee_de_naissance){
-	InfoAge info;
+
+Chainon creerChainon(int annee_actuelle,int annee_de_naissance){
+	Chainon info_age;
+	info_age->age=annee_actuelle - annee_de_naissance;
+	return age;
+}
+
+Chainon_age creerInfoAge(int annee_actuelle,int annee_de_naissance){
+	Chainon_age victime;
 	info.age = annee_actuelle - annee_de_naissance;
-	info.nb_femme = 0;
-	info.nb_homme = 0;
-	info.nb_genre_inconnu = 0;
-	info.nb_pieton = 0;
-	info.nb_passager = 0;
-	info.nb_conducteur = 0;
-	return info;
+	info.femme = 0;
+	info.homme = 0;
+	info.genre_inconnu = 0;
+	info.pieton = 0;
+	info.passager = 0;
+	info.conducteur = 0;
+	return victime;
 }
 
 /**
