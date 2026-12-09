@@ -231,7 +231,7 @@ void ajouterVictime(Voiture* v, int annee_naiss, int type_usager, int genre, int
 
 
 int estUnNombre(char* s) {
-    /* Renvoie 1 si s est un nombre entier, 0 sinon.*/
+    /* Renvoie 1 si s est un nombre entier, 0 sinon*/
     int i = 0;
     if (s[0] == '-') { // dans le cas d'un nombre négatif
         i = 1;
@@ -275,9 +275,7 @@ Accident* chargerAVL(FILE* fichier) {
         return NULL;
     }
 
-    /*
-        On lit le fichier ligne par ligne 
-    */
+    /* On lit le fichier ligne par ligne*/
     while (fgets(ligne, 256, fichier) != NULL) {
         num_ligne++;
 
@@ -286,9 +284,7 @@ Accident* chargerAVL(FILE* fichier) {
             continue;
         }
 
-        /* 
-            Decoupage sur les ';' 
-        */
+        /* Decoupage sur les  */
         int nb_champs = 1;
         champs[0] = ligne;
         for (int i = 0; ligne[i] != '\0'; i++) {
@@ -305,9 +301,7 @@ Accident* chargerAVL(FILE* fichier) {
             exit(3);
         }
 
-        /*
-            Vérifications des variables annee, collision_id et vehicule_id 
-        */
+        /* Vérifications des variables annee, collision_id et vehicule_id*/
         if (!estUnNombre(champs[0]) || !estUnNombre(champs[1])) {
             printf("Erreur ligne %d : annee ou collision_id invalide\n", num_ligne);
             exit(3);
@@ -317,9 +311,7 @@ Accident* chargerAVL(FILE* fichier) {
             exit(3);
         }
 
-        /*
-            On lit les variables de la ligne et les mets dans le bon type 
-        */
+        /*On lit les variables de la ligne et les mets dans le bon type */
         int annee = atoi(champs[0]); // atoi est une fonction qui convertit une chaîne de caractères en entier
         int collision_id = atoi(champs[1]);
         char* id_voiture = champs[2];
@@ -342,9 +334,7 @@ Accident* chargerAVL(FILE* fichier) {
 
         // la lecture et le nettoyage des données sont finis : on procède au remplissage de l'arbre
         
-        /* 
-             1) L'accident : on le cherche, s'il n'existe pas on le crée et l'insère. 
-        */
+        /* L'accident : on le cherche, s'il n'existe pas on le crée et l'insère*/
         Accident* acc = rechercheAVL(racine, annee, collision_id);
         if (acc == NULL) {
             int h = 0;
@@ -352,9 +342,7 @@ Accident* chargerAVL(FILE* fichier) {
             acc = rechercheAVL(racine, annee, collision_id);
         }
 
-        /* 
-            2) La voiture : on la cherche dans la liste de l'accident, si elle n'y est pas on la crée et on l'ajoute 
-        */
+        /* La voiture : on la cherche dans la liste de l'accident, si elle n'y est pas on la crée et on l'ajoute */
         Voiture* v = chercherVoiture(acc->voitures, id_voiture);
         if (v == NULL) {
             v = creerVoiture(id_voiture, trajet);
@@ -362,9 +350,7 @@ Accident* chargerAVL(FILE* fichier) {
             acc->voitures = v;
         }
 
-        /*
-            3) La victime 
-        */
+        /*** La victime*/
         ajouterVictime(v, annee_naiss, type_usager, genre, type_degat);
     }
     return racine;
