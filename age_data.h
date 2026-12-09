@@ -4,7 +4,6 @@
 Structure qui contient l'âge, le genre et le type d'une personne.
 **/
 typedef struct{
-    int age;
     int femme;
     int homme;
     int genre_inconnu;
@@ -15,6 +14,7 @@ typedef struct{
 
 typedef struct chainon {//chainon d'une liste chainée contenant une liste chainée
     chainon elmt;
+    int age;
     struct chainon * suivant ;
 } Chainon;
 
