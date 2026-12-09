@@ -417,7 +417,7 @@ int main() {
     FILE* fichier = fopen(chemin_csv, "r");
     if (fichier == NULL) {
         perror("Erreur ouverture CSV");
-        return EXIT_FAILURE;
+        return 10;
     }
 
     Accident* racine = chargerAVL(fichier);
