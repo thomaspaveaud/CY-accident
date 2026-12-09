@@ -146,6 +146,37 @@ Chainon * remplirListe(Chainon * liste){
 	return liste;
 }
 
+
+
+
+void affichage(Chainon *pliste){
+	int type;
+	int genre;
+	int filtre_type;
+	int filtre_genre;
+	do{
+		printf("Tapez 1 pour mettre un filtre sur le genre, 2 sinon");
+		filtre_age=verifint();
+	}while (filtre_genre != 1 && filtre_genre != 2 );
+	if (filtre_age==1){
+		do{
+			printf("Tapez 1 pour les hommes, 2 pour les femmes ,3 pour les non renseignes");
+			genre=verifint();
+		}while (genre != 1 && genre != 2  && genre !=3);
+	}
+	do{
+		printf("Tapez 1 pour mettre un filtre sur le type de personne, 2 sinon");
+		filtre_age=verifint();
+	}while (filtre_age != 1 && filtre_age != 2 );
+	if (filtre_age==1){
+		do{
+			printf("Tapez 1 pour les conducteurs, 2 pour les passagers ,3 pour les pietons");
+			genre=verifint();
+		}while (genre != 1 && genre != 2  && genre !=3);
+	}
+	Chainon *p1=pliste;
+}
+
 void afficheListe(Chainon *pliste){
     Chainon *p1=pliste;
     while(p1!=NULL){
