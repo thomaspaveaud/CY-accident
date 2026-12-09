@@ -425,7 +425,7 @@ int main() {
 
     if (racine == NULL) {
         printf("AVL vide (aucune donnee chargee).\n");
-        return EXIT_FAILURE;
+        return 11;
     }
 
     int total_accidents = 0;
@@ -457,5 +457,5 @@ int main() {
 
     libererAVL(racine);
     printf("\nMemoire liberee proprement.\n");
-    return EXIT_SUCCESS;
+    return 10;
 }
