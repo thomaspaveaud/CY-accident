@@ -21,6 +21,7 @@ Chainon_age * creerChainonAge(int genre_victime,int type_victime){//creer un cha
 	}
 	n->genre=genre_victime;
 	n->type=type_victime;
+	n->suivant = NULL;
 	return n;
 }
 
@@ -199,7 +200,7 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
     	total_victime=0;
     	victime_filtree=0;
     	printf("\nPour les personne entre %d ans et %d ans:",age_debut,age_debut+tranche_age);
-		while(p1!=NULL && p1->age<age_debut+tranche_age){
+		while(p1!=NULL && p1->age<=age_debut+tranche_age){
 			Chainon_age *p_age=p1->elmt;
 			while(p_age!=NULL){//parcours la liste chainnee (chainon_age)
 				total_victime++;
@@ -279,7 +280,6 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 				break;
 		}
 		printf("\n");
-        p1=p1->suivant;
     }
 }
 
