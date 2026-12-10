@@ -4,12 +4,12 @@
 Crée un nouveau chaînon à partir d'une structure InfoAge.
 Paramètres: info (une structure InfoAge)
 **/
-Chainon * creationChainon(int an){
+Chainon * creationChainon(int age_victime){
 	Chainon *n = malloc(sizeof(Chainon));
 	if (n == NULL){
 		exit(1);
 	}
-	n->age = an;
+	n->age = age_victime;
 	n->suivant = NULL;
 	return n;
 }
