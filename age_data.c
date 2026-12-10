@@ -182,7 +182,7 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 			p1->elmt=p1->elmt->suivant;
 		}
 		pourcentage=victime_filtree/total_victime;
-		printf("il ya %04f ", &pourcentage);
+		printf("il ya %04f %", &pourcentage);
 		switch(filtre_type){
 			case (0):
 				if(filtre_genre==1){
@@ -238,8 +238,6 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 				}
 				break;
 		}
-			printf("\n il ya %d homme \n il ya %d femme \n il ya %d genre inconnu\n \n", p1->elmt.age, p1->elmt.nb_homme, p1->elmt.nb_femme, p1->elmt.nb_genre_inconnu);
-        	printf("il ya %d conducteur \n il ya %d passager \n il ya %d pietont \n \n", p1->elmt.nb_conducteur, p1->elmt.nb_passager, p1->elmt.nb_pieton);
         p1=p1->suivant;
     }
 }
