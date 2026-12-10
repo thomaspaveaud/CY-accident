@@ -121,40 +121,40 @@ Chainon * remplirListe(Chainon * liste){
 	char debut[1000];
 	fgets(debut,999,f);
 	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &b, &c, &d, &type, &g, &genre, &naissance, &j) == 9){//parcours le fichier jusqu'a la fin
-		if (liste == NULL){ //si la liste chainee n'existe pas on la cree et on incremente l'infoAge correspondant
-			Chainon_age *a=creerChainonAge(genre,type);
-			liste = creationChainon(annee-naissance,a);
-		}
-	else{
-		if(liste->age>annee-naissance){//si le chainon a rajouter est avant le premier chainon on le creer on l'insert au debut et on l'incremente
-			Chainon *n= creationChainon(annee-naissance,creerChainonAge(genre,type));
-			n->suivant= liste;
-			liste=n;
-		}
-		else{//sinon on parcours la liste
-		Chainon *p1=liste;
-			while ((p1->suivant !=NULL) && (p1->suivant->age < annee-naissance)){//parcours la liste chainee pour trouver l'age
-				p1=p1->suivant;
-			}
-			if (p1->suivant!=NULL && p1->suivant->age==annee-naissance){//si l'age existe deja on ajoute un chainon_age à la liste chainee correspondante
+		if(annee-naissance<200){
+			if (liste == NULL){ //si la liste chainee n'existe pas on la cree et on incremente l'infoAge correspondant
 				Chainon_age *a=creerChainonAge(genre,type);
-				a->suivant=p1->suivant->elmt;
-				p1->suivant->elmt=a;
+				liste = creationChainon(annee-naissance,a);
 			}
-			else{ //sinon on creer un nouveau chainon et on l'insert
-				Chainon *n=creationChainon(annee-naissance,creerChainonAge(genre,type));
-				if (p1->suivant==NULL){//si c'est le plus grand chainon on l'ajoute a la fin
-					p1->suivant=n;
+			else{
+				if(liste->age>annee-naissance){//si le chainon a rajouter est avant le premier chainon on le creer on l'insert au debut et on l'incremente
+					Chainon *n= creationChainon(annee-naissance,creerChainonAge(genre,type));
+					n->suivant= liste;
+					liste=n;
 				}
-				else{//sinon on l'ajoute au milieu
-					n->suivant=p1->suivant;
-					p1->suivant=n;
+				else{//sinon on parcours la liste
+				Chainon *p1=liste;
+					while ((p1->suivant !=NULL) && (p1->suivant->age < annee-naissance)){//parcours la liste chainee pour trouver l'age
+						p1=p1->suivant;
+					}
+					if (p1->suivant!=NULL && p1->suivant->age==annee-naissance){//si l'age existe deja on ajoute un chainon_age à la liste chainee correspondante
+						Chainon_age *a=creerChainonAge(genre,type);
+						a->suivant=p1->suivant->elmt;
+						p1->suivant->elmt=a;
+					}
+					else{ //sinon on creer un nouveau chainon et on l'insert
+						Chainon *n=creationChainon(annee-naissance,creerChainonAge(genre,type));
+						if (p1->suivant==NULL){//si c'est le plus grand chainon on l'ajoute a la fin
+							p1->suivant=n;
+						}
+						else{//sinon on l'ajoute au milieu
+							n->suivant=p1->suivant;
+							p1->suivant=n;
+						}
+					}
 				}
 			}
 		}
-	}
-	
-	//scanf("%d",&test);
 	}
 	return liste;
 }
@@ -198,10 +198,10 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 			p_age=p_age->suivant;
 		}
 		if(total_victime>0){
-			pourcentage=(victime_filtree/total_victime)*100;
+			pourcentage=((float)victime_filtree/total_victime)*100.0f;
 		}
 		else{
-			pourcentage=0.00;
+			pourcentage=0.00f;
 		}
 		printf("il ya %04f %%", pourcentage);
 		switch(filtre_type){
