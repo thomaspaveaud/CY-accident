@@ -6,6 +6,7 @@ Chainon * creationChainon(int age_victime, Chainon_age * liste){//creer un chain
 		exit(1);
 	}
 	n->age = age_victime;
+	n->elmt=liste;
 	n->suivant = NULL;
 	return n;
 }
@@ -113,7 +114,7 @@ Chainon * remplirListe(Chainon * liste){
 
 	// *****Lecture du fichier et enregistrement des données dans la liste *****
 	
-	FILE *f=fopen("cy_crash_tech_small_shuffled.csv", "r");
+	FILE *f=fopen("cy_crash_tech_big_shuffled.csv", "r");
 	if(f == NULL){
 		exit(1);
 	}
@@ -183,8 +184,8 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 	float pourcentage;
     Chainon *p1=pliste;
     while(p1!=NULL){
-    		Chainon_age *p_age=p1->elmt;
-		printf("\nPour les personne de %d ans :");
+    	Chainon_age *p_age=p1->elmt;
+		printf("\nPour les personne de %d ans :",p1->age);
 		total_victime=0;
 		victime_filtree=0;
 		while(p_age!=NULL){
@@ -196,8 +197,13 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 			}
 			p_age=p_age->suivant;
 		}
-		pourcentage=victime_filtree/total_victime;
-		printf("il ya %04f %", &pourcentage);
+		if(total_victime>0){
+			pourcentage=(victime_filtree/total_victime)*100;
+		}
+		else{
+			pourcentage=0.00;
+		}
+		printf("il ya %04f %%", pourcentage);
 		switch(filtre_type){
 			case (0):
 				if(filtre_genre==1){
@@ -224,7 +230,7 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 					printf("conducteurs de genre non renseigne");
 				}
 				else{
-					printf("victimes de genre non renseigne");
+					printf("conducteur de tout genre confondu");
 				}
 				break;
 			case (2):
@@ -238,7 +244,7 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 					printf("passagers de genre non renseigne");
 				}
 				else{
-					printf("victimes de genre non renseigne");
+					printf("passagers de tout genre confondu");
 				}
 				break;
 			case (3):
@@ -252,7 +258,7 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 					printf("pietons de genre non renseigne");
 				}
 				else{
-					printf("victimes de genre non renseigne");
+					printf("pietons de tout genre confondu");
 				}
 				break;
 		}
