@@ -121,7 +121,7 @@ Chainon * remplirListe(Chainon * liste){
 	char debut[1000];
 	fgets(debut,999,f);
 	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &b, &c, &d, &type, &g, &genre, &naissance, &j) == 9){//parcours le fichier jusqu'a la fin
-		if(annee-naissance<200){
+		if(annee-naissance<200){//pour eviter les annee de naissance non definie
 			if (liste == NULL){ //si la liste chainee n'existe pas on la cree et on incremente l'infoAge correspondant
 				Chainon_age *a=creerChainonAge(genre,type);
 				liste = creationChainon(annee-naissance,a);
@@ -131,6 +131,12 @@ Chainon * remplirListe(Chainon * liste){
 					Chainon *n= creationChainon(annee-naissance,creerChainonAge(genre,type));
 					n->suivant= liste;
 					liste=n;
+				}
+				else if (liste->age==annee-naissance){//sinon si l'age est deja le premier chainon, ajoute directement la victime
+					Chainon_age *a = creerChainonAge(genre,type);
+					a->suivant=liste->elmt;
+					liste->elmt=a;
+				
 				}
 				else{//sinon on parcours la liste
 				Chainon *p1=liste;
@@ -142,7 +148,7 @@ Chainon * remplirListe(Chainon * liste){
 						a->suivant=p1->suivant->elmt;
 						p1->suivant->elmt=a;
 					}
-					else{ //sinon on creer un nouveau chainon et on l'insert
+					else{ //sinon on creer un nouveau chainon
 						Chainon *n=creationChainon(annee-naissance,creerChainonAge(genre,type));
 						if (p1->suivant==NULL){//si c'est le plus grand chainon on l'ajoute a la fin
 							p1->suivant=n;
@@ -181,14 +187,22 @@ void filtre(Chainon *pliste){//demande les filtre voulue à l'utilisateur
 void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 	int total_victime;
 	int victime_filtree;
+	int tranche_age;
+	int conteur;
 	float pourcentage;
     Chainon *p1=pliste;
-    while(p1!=NULL){
+    do{//demande la taille de la tranche d'age
+		printf("Choississer la tailles des tranche d'age que vous vouler entre 1 et 100\n");
+		tranche_age=verifint();
+	}while (tranche_age <1 && tranche_age >100 );
+	conteur=tranche_age;
+    while(p1!=NULL){//parcours la liste chainnee (chainon)
     	Chainon_age *p_age=p1->elmt;
-		printf("\nPour les personne de %d ans :",p1->age);
+		printf("\nPour les personne entre %d ans et %d ans:",p1->age,p1->age+tranche_age);
 		total_victime=0;
 		victime_filtree=0;
-		while(p_age!=NULL){
+		while(conteur!=0 && p1!=NULL){
+		while(p_age!=NULL){//parcours la liste chainnee (chainon_age)
 			total_victime++;
 			if (filtre_genre==p_age->genre || filtre_genre==0){
 				if (filtre_type==p_age->type || filtre_type==0){
@@ -196,6 +210,9 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 				}
 			}
 			p_age=p_age->suivant;
+		}
+		conteur=tranche_age;
+		p1=p1->suivant;
 		}
 		if(total_victime>0){
 			pourcentage=((float)victime_filtree/total_victime)*100.0f;
