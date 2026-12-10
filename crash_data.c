@@ -182,9 +182,9 @@ Accident* rechercheAVL(Accident* a, int annee, int collision_id) {
 }
 
 
- /***on sépare la proceddure parce qu'on a pas que libére l'AVL a libérer mais aussi les structures**/
+ /*on sépare la proceddure parce qu'on a pas que libére l'AVL a libérer mais aussi les structures*/
 void libererVictimes(Victime* v) {
-  /**on libere la structure victime*/
+  /*on libere la structure victime*/
     while (v != NULL) {
         Victime* tmp = v->suivant;
         free(v);
@@ -203,7 +203,7 @@ void libererVoitures(Voiture* v) {
 }
 
 void libererAVL(Accident* a) {
-    /* Libere tout l'arbre, parcours postfixe */
+    /* Libere tout l'arbre, parcours suffixe */
     if (a == NULL) {
         return;
     }
@@ -372,31 +372,33 @@ Accident* chargerAVL(FILE* fichier) {
 
 
 int compterVictimesVoiture(Voiture* v) {
+    /* Permet de compter le nombre de victime par voitures*/
     int nb = 0;
-    Victime* cour = v ? v->victimes : NULL;
-    while (cour != NULL) {
+    Victime* vict = v ? v->victimes : NULL;
+    while (vict != NULL) {
         nb++;
-        cour = cour->suivant;
+        vict = vict->suivant;
     }
     return nb;
 }
 
 int compterVoituresAccident(Accident* acc, int* total_victimes) {
+    /*Permet de compter le nombre de voitures par accident en même temps elle appelle compterVictimesVoiture pour compter le nombre de victimes par voitures*/
     int nb_voitures = 0;
-    Voiture* cour = acc ? acc->voitures : NULL;
-    while (cour != NULL) {
+    Voiture* voit = acc ? acc->voitures : NULL;
+    while (voit != NULL) {
         nb_voitures++;
         if (total_victimes != NULL) {
-            *total_victimes += compterVictimesVoiture(cour);
+            *total_victimes += compterVictimesVoiture(voit);
         }
-        cour = cour->suivant;
+        voit = voit->suivant;
     }
     return nb_voitures;
 }
 
 void parcourirAVL(Accident* a, int* nb_accidents, int* nb_voitures, int* nb_victimes) {
     if (a == NULL) {
-        return;
+        exit(11);
     }
     parcourirAVL(a->fg, nb_accidents, nb_voitures, nb_victimes);
 
@@ -406,56 +408,86 @@ void parcourirAVL(Accident* a, int* nb_accidents, int* nb_voitures, int* nb_vict
     *nb_voitures += voit_acc;
     *nb_victimes += vict_acc;
 
-    printf("Accident (%d, id=%05d) | eq=%05d | voitures=%05d | victimes=%05d\n",
+    printf("Accident (%d, id=%05d) | eq=%04d | voitures=%05d | victimes=%05d\n",
            a->annee, a->info_accident, a->equilibre, voit_acc, vict_acc);
 
     parcourirAVL(a->fd, nb_accidents, nb_voitures, nb_victimes);
 }
 
-int main() {
-    char* chemin_csv = "cy_crash_tech_small_shuffled.csv";
-    FILE* fichier = fopen(chemin_csv, "r");
-    if (fichier == NULL) {
-        perror("Erreur ouverture CSV");
-        return 10;
+char * TypeTrajet(int trajet){
+	switch (trajet) {
+        case 1: 
+        	return "Domicile - travail";
+        	break;
+        case 2: 
+        	return "Domicile - ecole";
+        	break;
+        case 3: 
+        	return "Courses";
+        	break;
+        case 4: 
+        	return "Deplacement professionnel";
+        	break;
+        case 5: 
+        	return "Loisirs";
+        	break;
+        case 6: 
+        	return "Autre";
+        	break;
+        default: 
+        	return "Non renseigne";
     }
+}
 
+char * TypeTrajet(){
+	switch ()
+	
+}
+
+char * TypeTrajet(){
+	switch ()
+	
+}
+
+
+int main() {
+
+    FILE* fichier = fopen(argv[1], "r");
+    if (fichier == NULL) {
+        printf("\nErreur dans l'ouverture du fichier\n");
+        exit(10);
+    }
     Accident* racine = chargerAVL(fichier);
     fclose(fichier);
 
-    if (racine == NULL) {
-        printf("AVL vide (aucune donnee chargee).\n");
-        return 11;
-    }
+    printf("\nBonjour, vous venez d'arriver dans le mode 'CRASH_DATA'.\n");
 
-    int total_accidents = 0;
-    int total_voitures = 0;
-    int total_victimes = 0;
+    int continuer = 1;
+    while (continuer) {
+        int annee = 0;
+        int collision_id = 0;
 
-    printf("=== Parcours infixe de l'AVL ===\n");
-    parcourirAVL(racine, &total_accidents, &total_voitures, &total_victimes);
-
-    printf("\n=== Resume global ===\n");
-    printf("Accidents charges : %d (attendu sur le CSV : 10)\n", total_accidents);
-    printf("Voitures chargees : %d (attendu sur le CSV : 17)\n", total_voitures);
-    printf("Victimes chargees : %d (attendu sur le CSV : 25)\n", total_victimes);
-
-    /* Test de recherche sur un accident connu du CSV (ex: 2005, collision_id 4) */
-    Accident* cible = rechercheAVL(racine, 2005, 4);
-    printf("\n=== Test recherche (2005, collision_id=4) ===\n");
-    if (cible != NULL) {
-        printf("Accident trouve ! Voitures associees :\n");
-        for (Voiture* v = cible->voitures; v != NULL; v = v->suivant) {
-            printf("  - Vehicule ID='%s', trajet=%d, nb_victimes=%d\n",
-                   v->vehicule_id, v->trajet, compterVictimesVoiture(v));
+        printf("\n--- Nouvelle recherche d'accident ---\n");
+        if (!lireEntierSecurise("Annee de l'accident (ex: 2005) : ", &annee)) {
+            continue;
         }
-        Voiture* v1 = chercherVoiture(cible->voitures, "1");
-        printf("  Recherche vehicule '1' : %s\n", v1 ? "OK" : "NON TROUVE");
-    } else {
-        printf("Accident (2005, 4) non trouve.\n");
+        if (!lireEntierSecurise("Identifiant de collision (collision_id) : ", &collision_id)) {
+            continue;
+        }
+
+        Accident* trouve = rechercheAVL(racine, annee, collision_id);
+        afficherAccident(trouve);
+
+        int reponse = -1;
+        while (reponse != 0 && reponse != 1) {
+            if (!lireEntierSecurise("\nRechercher un autre accident ? (1 = oui, 0 = quitter) : ", &reponse)) {
+                reponse = -1;
+            }
+        }
+        continuer = reponse;
     }
 
     libererAVL(racine);
-    printf("\nMemoire liberee proprement.\n");
-    return 10;
+    printf("\nMemoire liberee proprement. Au revoir !\n");
+    return EXIT_SUCCESS;
 }

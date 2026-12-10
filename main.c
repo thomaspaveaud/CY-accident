@@ -34,7 +34,7 @@ int main(int argc, char *argv[]){
 	if (0 == strcmp(argv[1], "YEAR_DATA")){
 		int tab[20][5];
 		int choix = 0;
-		printf("\n Bonjour vous venez d'arriver dans le mode 'Year_Data'\n");
+		printf("\n Bonjour vous venez d'arriver dans le mode 'YEAR_DATA'\n");
 		affiche_ascii_art("ascii_art_annee.txt");
 		lecture_fichier(tab, argv[2]);
 		do { 
