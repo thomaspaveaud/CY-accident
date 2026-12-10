@@ -1,12 +1,11 @@
 #include "age_data.h"
 
-Chainon * creationChainon(int age_victime, Chainon_age liste){//creer un chainon qui contient un age et une liste chainee
+Chainon * creationChainon(int age_victime, Chainon_age * liste){//creer un chainon qui contient un age et une liste chainee
 	Chainon *n = malloc(sizeof(Chainon));
 	if (n == NULL){
 		exit(1);
 	}
 	n->age = age_victime;
-	n->
 	n->suivant = NULL;
 	return n;
 }
@@ -14,13 +13,13 @@ Chainon * creationChainon(int age_victime, Chainon_age liste){//creer un chainon
 
 
 
-Chainon_age creerChainonAge(int genre_victime,int type_victime){//creer un chainon qui contient le genre et le type de la victime
+Chainon_age * creerChainonAge(int genre_victime,int type_victime){//creer un chainon qui contient le genre et le type de la victime
 	Chainon_age *n = malloc(sizeof(Chainon_age));
 	if (n == NULL){
 		exit(1);
 	}
-	n.genre=genre_victime;
-	n.type=type_victime;
+	n->genre=genre_victime;
+	n->type=type_victime;
 	return n;
 }
 
@@ -87,6 +86,24 @@ Paramètres: liste (la liste dynamique qu'on va remplir)
 **/
 
 
+int verifint(){
+	/**
+	Demande à l'utilisateur de saisir un entier, s'assure de la validité de la saisie puis le renvoie.
+	Paramètres: Aucun
+	**/
+    int d=0;
+    char c;
+    while(1){
+        if(scanf("%d%c", &d, &c) == 2 && c ==  '\n' ){ 
+            return d;
+        }
+        else{
+            printf("L'entree n'est pas valide, tape un entier :\n");
+            while ((c = getchar()) !=  '\n'  && c != EOF);
+        }
+    }
+}
+
 Chainon * remplirListe(Chainon * liste){
 
 	// ***** Initialisation des variables *****
@@ -136,7 +153,7 @@ Chainon * remplirListe(Chainon * liste){
 		}
 	}
 	printf(" \n-------------------\n");
-	afficheListe(liste);
+	filtre(liste);
 	printf(" \n-------------------\n");
 	
 	//scanf("%d",&test);
@@ -175,7 +192,7 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 		while(p1->elmt!=NULL){
 			total_victime++;
 			if (filtre_genre==p1->elmt->genre || filtre_genre==0){
-				if (filtre_type==p1->elmt->type || filtre_type=0){
+				if (filtre_type==p1->elmt->type || filtre_type==0){
 					victime_filtree++;
 				}
 			}
@@ -196,6 +213,7 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 				}
 				else{
 					printf("victime");
+				}
 				break;
 			case (1):
 				if(filtre_genre==1){
@@ -209,6 +227,7 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 				}
 				else{
 					printf("victimes de genre non renseigne");
+				}
 				break;
 			case (2):
 				if(filtre_genre==1){
@@ -222,6 +241,7 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 				}
 				else{
 					printf("victimes de genre non renseigne");
+				}
 				break;
 			case (3):
 				if(filtre_genre==1){
