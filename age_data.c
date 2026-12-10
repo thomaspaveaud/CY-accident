@@ -166,6 +166,7 @@ void filtre(Chainon *pliste){//demande les filtre voulue à l'utilisateur
 void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 	int total_victime;
 	int victime_filtree;
+	float pourcentage;
     Chainon *p1=pliste;
     while(p1!=NULL){
 		printf("\nPour les personne de %d ans :");
@@ -176,7 +177,7 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 					victime_filtree++;
 				}
 			}
-			
+			p1->elmt=p1->elmt->suivant;
 		}
 	switch(filtre_type){
 		case (0):
