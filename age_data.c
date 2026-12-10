@@ -120,8 +120,8 @@ Chainon * remplirListe(Chainon * liste){
 			}
 			if (p1->suivant!=NULL && p1->suivant->age==annee-naissance){//si l'age existe deja on ajoute un chainon_age à la liste chainee correspondante
 				Chainon_age *a=creerChainonAge(genre,type);
-				a->suivant=p1->suivant->elmt->suivant;
-				p1->suivant->elmt->suivant=a;
+				a->suivant=p1->suivant->elmt;
+				p1->suivant->elmt=a;
 			}
 			else{ //sinon on creer un nouveau chainon et on l'insert
 				Chainon *n=creationChainon(annee-naissance,creerChainonAge(genre,type));
