@@ -159,7 +159,8 @@ void filtre(Chainon *pliste){//demande les filtre voulue à l'utilisateur
 	do{
 		printf("Tapez 0 pour pas de filtre sur le type 1 pour un filtre sur les conducteurs, 2 pour un filtre sur les passagers ,3 pour un filtre sur les pietons");
 		filtre_type=verifint();
-	}while (filtre_genre != 1 && filtre_genre != 2 && filtre_genre != 3 && filtre_genre !=0 );
+	}while (filtre_type != 1 && filtre_type != 2 && filtre_type != 3 && filtre_type !=0 );
+	afficheFiltre(pliste,filtre_genre,filtre_type);
 }
 
 void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
@@ -171,9 +172,58 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 		while(p1->elmt!=NULL){
 			total_victime++;
 			if (filtre_genre==p1->elmt->genre){
-				victime_filtree++;
+				if (filtre_type==p1->elmt->type){
+					victime_filtree++;
+				}
 			}
+			
 		}
+	switch(filtre_type){
+		case (0):
+			if(filtre_genre==1){
+				printf("conducteur");
+			}
+			else if(filtre_genre==2){
+				printf("conductrice");
+			}
+			else{
+				printf("conducteur de genre non renseigne");
+			}
+			break;
+		case (1):
+			if(filtre_genre==1){
+				printf("conducteurs");
+			}
+			else if(filtre_genre==2){
+				printf("conductrices");
+			}
+			else{
+				printf("conducteurs de genre non renseigne");
+			}
+			break;
+		case (2):
+			if(filtre_genre==1){
+				printf("passagers");
+			}
+			else if(filtre_genre==2){
+				printf("passagères");
+			}
+			else{
+				printf("passagers de genre non renseigne");
+			}
+			break;
+		case (3):
+			if(filtre_genre==1){
+				printf("pietons");
+			}
+			else if(filtre_genre==2){
+				printf("pietonnes");
+			}
+			else{
+				printf("pietons de genre non renseigne");
+			}
+			break;
+	}
 			printf("\n il ya %d homme \n il ya %d femme \n il ya %d genre inconnu\n \n", p1->elmt.age, p1->elmt.nb_homme, p1->elmt.nb_femme, p1->elmt.nb_genre_inconnu);
         	printf("il ya %d conducteur \n il ya %d passager \n il ya %d pietont \n \n", p1->elmt.nb_conducteur, p1->elmt.nb_passager, p1->elmt.nb_pieton);
         p1=p1->suivant;
