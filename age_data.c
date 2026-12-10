@@ -297,8 +297,24 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
     }
 }
 
+void libererListeAge(Chainon_age *liste_age) {
+    Chainon_age *temp;
+    while (liste_age != NULL) {
+        temp = liste_age->suivant;
+        free(liste_age);
+        liste_age = temp;
+    }
+}
 
-
+void libererListe(Chainon *liste) {
+    Chainon *temp;
+    while (liste != NULL) {
+        temp = liste->suivant;
+        libererListeAge(liste->elmt);
+        free(liste);
+        liste = temp;
+    }
+}
 
 /**
 A SUPPRIMER
