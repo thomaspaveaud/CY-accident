@@ -3,21 +3,20 @@
 /**
 Structure qui contient l'âge, le genre et le type d'une personne.
 **/
-typedef struct{
+
+typedef struct chainon_age {//chainon d'une liste chainée contenant un Infoage
     int genre;
     int type;
-} InfoVictime;
+    struct chainon_age * suivant ;
+} chainon_age;
 
 typedef struct chainon {//chainon d'une liste chainée contenant une liste chainée
-    chainon elmt;
+    chainon_age elmt;
     int age;
     struct chainon * suivant ;
 } Chainon;
 
-typedef struct chainon_age {//chainon d'une liste chainée contenant un Infoage
-    InfoAge elmt;
-    struct chainon_age * suivant ;
-} chainon_age;
+
 
 
 Chainon * creationChainon(InfoAge info);
