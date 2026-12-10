@@ -147,50 +147,32 @@ Chainon * remplirListe(Chainon * liste){
 
 
 
-void affichage(Chainon *pliste){
+void filtre(Chainon *pliste){//demande les filtre voulue à l'utilisateur
 	int type;
 	int genre;
 	int filtre_type;
 	int filtre_genre;
 	do{
 		printf("Tapez 0 pour pas de filtre sur le genre 1 pour un filtre sur les hommes, 2 pour un filtre sur les femmes ,3 pour un filtre sur les non renseignes");
-		filtre_age=verifint();
+		filtre_genre=verifint();
 	}while (filtre_genre != 1 && filtre_genre != 2 && filtre_genre != 3 && filtre_genre !=0 );
-	switch(type){
-		case (0):
-			info.nb_conducteur++;
-		case (1):
-			info.nb_conducteur++;
-			break;
-		case (2):
-			info.nb_passager++;
-			break;
-		case (3):
-			info.nb_pieton++;
-			break;
-	}
-	
 	do{
-		printf("Tapez 1 pour mettre un filtre sur le type de personne, 2 sinon");
-		filtre_age=verifint();
-	}while (filtre_age != 1 && filtre_age != 2 );
-	if (filtre_age==1){
-		do{
-			printf("Tapez 1 pour les conducteurs, 2 pour les passagers ,3 pour les pietons");
-			age=verifint();
-		}while (age != 1 && age != 2  && age !=3);
-	}
-	Chainon *p1=pliste;
+		printf("Tapez 0 pour pas de filtre sur le type 1 pour un filtre sur les conducteurs, 2 pour un filtre sur les passagers ,3 pour un filtre sur les pietons");
+		filtre_type=verifint();
+	}while (filtre_genre != 1 && filtre_genre != 2 && filtre_genre != 3 && filtre_genre !=0 );
 }
 
-void afficheListe(Chainon *pliste,int filtre_genre,int filtre_type){
+void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 	int total_victime;
 	int victime_filtree;
     Chainon *p1=pliste;
     while(p1!=NULL){
 		printf("\nPour les personne de %d ans :");
 		while(p1->elmt!=NULL){
-			
+			total_victime++;
+			if (filtre_genre==p1->elmt->genre){
+				victime_filtree++;
+			}
 		}
 			printf("\n il ya %d homme \n il ya %d femme \n il ya %d genre inconnu\n \n", p1->elmt.age, p1->elmt.nb_homme, p1->elmt.nb_femme, p1->elmt.nb_genre_inconnu);
         	printf("il ya %d conducteur \n il ya %d passager \n il ya %d pietont \n \n", p1->elmt.nb_conducteur, p1->elmt.nb_passager, p1->elmt.nb_pieton);
