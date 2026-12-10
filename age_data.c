@@ -208,8 +208,6 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 			borne_debut = borne_debut + 1;
 			borne_fin = borne_debut + tranche_age - 1;
 		}
-
-		// Avance borne_debut / borne_fin jusqu'à la tranche contenant p1->age
 		while (p1->age > borne_fin) {
 			borne_debut = borne_fin + 1;
 			borne_fin = borne_debut + tranche_age - 1;
@@ -223,8 +221,7 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 			Chainon_age *p_age = p1->elmt;
 			while (p_age != NULL) {
 				total_victime++;
-				if ((filtre_genre == p_age->genre || filtre_genre == 0) &&
-				    (filtre_type == p_age->type || filtre_type == 0)) {
+				if ((filtre_genre == p_age->genre || filtre_genre == 0) && (filtre_type == p_age->type || filtre_type == 0)) {
 					victime_filtree++;
 				}
 				p_age = p_age->suivant;
