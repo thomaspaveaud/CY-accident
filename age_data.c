@@ -1,10 +1,6 @@
 #include "age_data.h"
 
-/**
-Crée un nouveau chaînon à partir d'une structure InfoAge.
-Paramètres: info (une structure InfoAge)
-**/
-Chainon * creationChainon(int age_victime){
+Chainon * creationChainon(int age_victime){//creer un chainon qui contient un age et une liste chainee
 	Chainon *n = malloc(sizeof(Chainon));
 	if (n == NULL){
 		exit(1);
@@ -15,33 +11,23 @@ Chainon * creationChainon(int age_victime){
 }
 
 
-/*
-Crée une structure InfoAge et la retourne, avec l'âge initialisé et le reste des variables à 0.
-Paramètres: annee_actuelle et annee_de_naissance (avec lesquelles on calcule l'âge)
-*/
 
-Chainon creerChainon(int annee_actuelle,int annee_de_naissance){
-	Chainon info_age;
-	info_age->age=annee_actuelle - annee_de_naissance;
-	return age;
+
+Chainon_age creerInfoVictime(int genre_victime,int type_victime){//creer un chainon qui contient le genre et le type de la victime
+	Chainon *n = malloc(sizeof(Chainon));
+	if (n == NULL){
+		exit(1);
+	}
+	n.genre=genre_victime;
+	n.type=type_victime;
+	return n;
 }
 
-Chainon_age creerInfoAge(int annee_actuelle,int annee_de_naissance){
-	Chainon_age victime;
-	info.age = annee_actuelle - annee_de_naissance;
-	info.femme = 0;
-	info.homme = 0;
-	info.genre_inconnu = 0;
-	info.pieton = 0;
-	info.passager = 0;
-	info.conducteur = 0;
-	return victime;
-}
 
 /**
 Incrémente une structure InfoAge avec le genre et le type de personne, puis la retourne.
 Paramètres: info, type, genre
-**/
+
 InfoAge incrementerInfoAge(InfoAge info, int type, int genre){
 	//incremente le type
 	switch(type){
@@ -71,6 +57,10 @@ InfoAge incrementerInfoAge(InfoAge info, int type, int genre){
 	
 	return info;
 }
+
+**/
+
+
 /*
 Chainon* insertInfoAge(int annee, int naissance, Chainon *liste){
 	Chainon *n=creationChainon(creerInfoAge(annee,naissance));
@@ -94,6 +84,8 @@ Chainon* insertInfoAge(int annee, int naissance, Chainon *liste){
 Lit le fichier, remplit la liste fournie avec les données et la renvoie.
 Paramètres: liste (la liste dynamique qu'on va remplir)
 **/
+
+
 Chainon * remplirListe(Chainon * liste){
 
 	// ***** Initialisation des variables *****
