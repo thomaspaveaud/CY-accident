@@ -104,21 +104,18 @@ Chainon * remplirListe(Chainon * liste){
 	fgets(debut,999,f);
 	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &b, &c, &d, &type, &g, &genre, &naissance, &j) == 9){//parcours le fichier jusqu'a la fin
 		if (liste == NULL){ //si la liste chainee n'existe pas on la cree et on incremente l'infoAge correspondant
-			Chainon_age *a=creerInfoVictime(genre,type);
-			liste = creationChainon(a);
-			liste->elmt=incrementerInfoAge(creerInfoAge(annee,naissance),type,genre);
-			
+			Chainon_age *a=creerChainonAge(genre,type);
+			liste = creationChainon(annee-naissance,a);
 		}
 	else{
-		if(liste->elmt.age>annee-naissance){//si le chainon a rajouter est avant le premier chainon on le creer on l'insert au debut et on l'incremente
-			Chainon *n= creationChainon(creerInfoAge(annee,naissance));
-			n->elmt=incrementerInfoAge(creerInfoAge(annee,naissance),type,genre);
+		if(liste->age>annee-naissance){//si le chainon a rajouter est avant le premier chainon on le creer on l'insert au debut et on l'incremente
+			Chainon *n= creationChainon(annee-naissance,creerChainonAge(genre,type));
 			n->suivant= liste;
 			liste=n;
 		}
 		else{//sinon on parcours la liste
 		Chainon *p1=liste;
-			while ((p1->suivant !=NULL) && (p1->suivant->elmt.age < annee-naissance)){//parcours la liste chainee pour trouver l'age
+			while ((p1->suivant !=NULL) && (p1->suivant->age < annee-naissance)){//parcours la liste chainee pour trouver l'age
 				p1=p1->suivant;
 			}
 			if (p1->suivant!=NULL && p1->suivant->elmt.age==annee-naissance){//si l'age existe deja on l'incremente
