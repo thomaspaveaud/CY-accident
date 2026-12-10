@@ -4,12 +4,8 @@
 Structure qui contient l'âge, le genre et le type d'une personne.
 **/
 typedef struct{
-    int femme;
-    int homme;
-    int genre_inconnu;
-    int pieton;
-    int passager;
-    int conducteur;
+    int genre;
+    int type;
 } InfoVictime;
 
 typedef struct chainon {//chainon d'une liste chainée contenant une liste chainée
