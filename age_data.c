@@ -185,13 +185,13 @@ void filtre(Chainon *pliste){//demande les filtre voulue à l'utilisateur
 	afficheFiltre(pliste,filtre_genre,filtre_type);
 }
 
-void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
+void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){//avec la tranche d'age montre les pourcentage par rapport au filtre
 	int total_victime;
 	int victime_filtree;
 	int tranche_age;
 	float pourcentage;
     Chainon *p1=pliste;
-    do {
+    do {//demande la tranche d'age a l'utilisateur
 		printf("Choisissez la taille des tranches d'age que vous voulez entre 1 et 100\n");
 		tranche_age = verifint();
 	} while (tranche_age < 1 || tranche_age > 100);
@@ -199,16 +199,16 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 	int borne_debut = 0;
 	int premiere_tranche = 1;
 
-	while (p1 != NULL) {
+	while (p1 != NULL) {//parcours la liste chainee
 		int borne_fin;
-		if (premiere_tranche) {
+		if (premiere_tranche==1) {//evite le probleme de tourner en rond si tranche_age vaut 1;
 			borne_fin = borne_debut + tranche_age;
 			premiere_tranche = 0;
 		} else {
 			borne_debut = borne_debut + 1;
 			borne_fin = borne_debut + tranche_age - 1;
 		}
-		while (p1->age > borne_fin) {
+		while (p1->age > borne_fin) {//parcours chaques tranches
 			borne_debut = borne_fin + 1;
 			borne_fin = borne_debut + tranche_age - 1;
 		}
@@ -294,10 +294,11 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 				break;
 		}
 		printf("\n");
+		borne_debut=borne_fin;
     }
 }
 
-void libererListeAge(Chainon_age *liste_age) {
+void libererListeAge(Chainon_age *liste_age) {//libere la liste chainee d'age
     Chainon_age *temp;
     while (liste_age != NULL) {
         temp = liste_age->suivant;
@@ -306,7 +307,7 @@ void libererListeAge(Chainon_age *liste_age) {
     }
 }
 
-void libererListe(Chainon *liste) {
+void libererListe(Chainon *liste) {//libere la liste chainee
     Chainon *temp;
     while (liste != NULL) {
         temp = liste->suivant;
@@ -326,8 +327,7 @@ int main(){
 	printf(" \n-------------------\n");
 	filtre(pliste);
 	printf(" \n-------------------\n");
-	//afficheListe(pliste);
-	//FILE *f=fopen("fichier_test.txt", "r");
-	//fclose(f);
+	libererListe(pliste);
+	pliste=NULL;
 	return 0;
 }
