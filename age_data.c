@@ -118,11 +118,13 @@ Chainon * remplirListe(Chainon * liste){
 			while ((p1->suivant !=NULL) && (p1->suivant->age < annee-naissance)){//parcours la liste chainee pour trouver l'age
 				p1=p1->suivant;
 			}
-			if (p1->suivant!=NULL && p1->suivant->elmt.age==annee-naissance){//si l'age existe deja on l'incremente
-				p1->suivant->elmt=incrementerInfoAge(p1->suivant->elmt,type,genre);
+			if (p1->suivant!=NULL && p1->suivant->age==annee-naissance){//si l'age existe deja on ajoute un chainon_age à la liste chainee correspondante
+				Chainon_age *a=creerChainonAge(genre,type);
+				a->suivant=p1->suivant->elmt->suivant;
+				p1->suivant->elmt->suivant=a;
 			}
 			else{ //sinon on creer un nouveau chainon et on l'insert
-				Chainon *n=creationChainon(creerInfoAge(annee,naissance));
+				Chainon *n=creationChainon(annee-naissance,creerChainonAge(genre,type));
 				if (p1->suivant==NULL){//si c'est le plus grand chainon on l'ajoute a la fin
 					p1->suivant=n;
 				}
@@ -130,7 +132,6 @@ Chainon * remplirListe(Chainon * liste){
 					n->suivant=p1->suivant;
 					p1->suivant=n;
 				}
-				n->elmt=incrementerInfoAge(creerInfoAge(annee,naissance),type,genre);//et on l'incremente
 			}
 		}
 	}
