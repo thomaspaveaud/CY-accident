@@ -191,28 +191,45 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 	int tranche_age;
 	float pourcentage;
     Chainon *p1=pliste;
-    do{//demande la taille de la tranche d'age
-		printf("Choississer la tailles des tranche d'age que vous vouler entre 1 et 100\n");
-		tranche_age=verifint();
-	}while (tranche_age <1 || tranche_age >100 );
-    while(p1!=NULL){//parcours la liste chainnee (chainon)
-    	int age_debut=p1->age;
-    	total_victime=0;
-    	victime_filtree=0;
-    	printf("\nPour les personne entre %d ans et %d ans:",age_debut,age_debut+tranche_age);
-		while(p1!=NULL && p1->age<=age_debut+tranche_age){
-			Chainon_age *p_age=p1->elmt;
-			while(p_age!=NULL){//parcours la liste chainnee (chainon_age)
+    do {
+		printf("Choisissez la taille des tranches d'age que vous voulez entre 1 et 100\n");
+		tranche_age = verifint();
+	} while (tranche_age < 1 || tranche_age > 100);
+
+	int borne_debut = 0;
+	int premiere_tranche = 1;
+
+	while (p1 != NULL) {
+		int borne_fin;
+		if (premiere_tranche) {
+			borne_fin = borne_debut + tranche_age;
+			premiere_tranche = 0;
+		} else {
+			borne_debut = borne_debut + 1;
+			borne_fin = borne_debut + tranche_age - 1;
+		}
+
+		// Avance borne_debut / borne_fin jusqu'à la tranche contenant p1->age
+		while (p1->age > borne_fin) {
+			borne_debut = borne_fin + 1;
+			borne_fin = borne_debut + tranche_age - 1;
+		}
+
+		total_victime = 0;
+		victime_filtree = 0;
+		printf("\nPour les personnes entre %d ans et %d ans : ", borne_debut, borne_fin);
+
+		while (p1 != NULL && p1->age <= borne_fin) {
+			Chainon_age *p_age = p1->elmt;
+			while (p_age != NULL) {
 				total_victime++;
-				if (filtre_genre==p_age->genre || filtre_genre==0){
-					if (filtre_type==p_age->type || filtre_type==0){
-						victime_filtree++;
-					}
-					
+				if ((filtre_genre == p_age->genre || filtre_genre == 0) &&
+				    (filtre_type == p_age->type || filtre_type == 0)) {
+					victime_filtree++;
 				}
-			p_age=p_age->suivant;		
+				p_age = p_age->suivant;
 			}
-		p1=p1->suivant;
+			p1 = p1->suivant;
 		}
 		if(total_victime>0){
 			pourcentage=((float)victime_filtree/total_victime)*100.0f;
