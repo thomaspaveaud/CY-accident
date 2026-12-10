@@ -170,63 +170,74 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
     Chainon *p1=pliste;
     while(p1!=NULL){
 		printf("\nPour les personne de %d ans :");
-		int total_victime=0;
-		int victime_filtree=0;
+		total_victime=0;
+		victime_filtree=0;
 		while(p1->elmt!=NULL){
 			total_victime++;
-			if (filtre_genre==p1->elmt->genre){
-				if (filtre_type==p1->elmt->type){
+			if (filtre_genre==p1->elmt->genre || filtre_genre==0){
+				if (filtre_type==p1->elmt->type || filtre_type=0){
 					victime_filtree++;
 				}
 			}
 			p1->elmt=p1->elmt->suivant;
 		}
-	switch(filtre_type){
-		case (0):
-			if(filtre_genre==1){
-				printf("conducteur");
-			}
-			else if(filtre_genre==2){
-				printf("conductrice");
-			}
-			else{
-				printf("conducteur de genre non renseigne");
-			}
-			break;
-		case (1):
-			if(filtre_genre==1){
-				printf("conducteurs");
-			}
-			else if(filtre_genre==2){
-				printf("conductrices");
-			}
-			else{
-				printf("conducteurs de genre non renseigne");
-			}
-			break;
-		case (2):
-			if(filtre_genre==1){
-				printf("passagers");
-			}
-			else if(filtre_genre==2){
-				printf("passagères");
-			}
-			else{
-				printf("passagers de genre non renseigne");
-			}
-			break;
-		case (3):
-			if(filtre_genre==1){
-				printf("pietons");
-			}
-			else if(filtre_genre==2){
-				printf("pietonnes");
-			}
-			else{
-				printf("pietons de genre non renseigne");
-			}
-			break;
-	}
+		pourcentage=victime_filtree/total_victime;
+		printf("il ya %04f ", &pourcentage);
+		switch(filtre_type){
+			case (0):
+				if(filtre_genre==1){
+					printf("homme");
+				}
+				else if(filtre_genre==2){
+					printf("femme");
+				}
+				else if(filtre_genre==3){
+					printf("victime de genre non renseigne");
+				}
+				else{
+					printf("victime");
+				break;
+			case (1):
+				if(filtre_genre==1){
+					printf("conducteurs");
+				}
+				else if(filtre_genre==2){
+					printf("conductrices");
+				}
+				else if(filtre_genre==3){
+					printf("conducteurs de genre non renseigne");
+				}
+				else{
+					printf("victimes de genre non renseigne");
+				break;
+			case (2):
+				if(filtre_genre==1){
+					printf("passagers");
+				}
+				else if(filtre_genre==2){
+					printf("passagères");
+				}
+				else if (filtre_genre==3){
+					printf("passagers de genre non renseigne");
+				}
+				else{
+					printf("victimes de genre non renseigne");
+				break;
+			case (3):
+				if(filtre_genre==1){
+					printf("pietons");
+				}
+				else if(filtre_genre==2){
+					printf("pietonnes");
+				}
+				else if (filtre_genre==3){
+					printf("pietons de genre non renseigne");
+				}
+				else{
+					printf("victimes de genre non renseigne");
+				}
+				break;
+		}
 			printf("\n il ya %d homme \n il ya %d femme \n il ya %d genre inconnu\n \n", p1->elmt.age, p1->elmt.nb_homme, p1->elmt.nb_femme, p1->elmt.nb_genre_inconnu);
         	printf("il ya %d conducteur \n il ya %d passager \n il ya %d pietont \n \n", p1->elmt.nb_conducteur, p1->elmt.nb_passager, p1->elmt.nb_pieton);
         p1=p1->suivant;
