@@ -439,20 +439,93 @@ char * TypeTrajet(int trajet){
     }
 }
 
-char * TypeTrajet(){
-	switch ()
-	
+char* TypeUsager(int type_usager) {
+    switch (type_usager) {
+        case 1: 
+            return "Conducteur";
+            break;
+        case 2: 
+            return "Passager";
+            break;
+        case 3: 
+            return "Pieton";
+            break;
+        default: 
+            return "Non renseigne";
+    }
 }
 
-char * TypeTrajet(){
-	switch ()
-	
+char* TypeGenre(int genre) {
+    switch (genre) {
+        case 1: 
+            return "Masculin";
+            break;
+        case 2: 
+            return "Feminin";
+            break;
+        default: 
+            return "Non renseigne";
+    }
+}
+
+char* TypeDegat(int type_degat) {
+    switch (type_degat) {
+        case 1: 
+            return "Indemne";
+            break;
+        case 2: 
+            return "Mort";
+            break;
+        case 3: 
+            return "Blesse grave";
+            break;
+        case 4: 
+            return "Blesse leger";
+            break;
+        default: 
+            return "Non renseigne";
+    }
+}
+
+void afficherAccident(Accident* acc) {
+    if (acc == NULL) {
+        printf("\nAucun accident trouve pour cette annee et cet identifiant.\n");
+        exit(13);
+    }
+
+    printf("\nRecapitulatif accident n°%d de l'année %d  \n", acc->info_accident, acc->annee);
+    Voiture* v = acc->voitures;
+    int num_voiture = 1;
+    while (v != NULL) {
+        printf("\n  Vehicule n°%02d ==> ID : %s cet voiture effectué un trajet du type : %s \n", num_voiture++, v->vehicule_id, TypeTrajet(v->trajet), v->trajet);
+
+        if (v->victimes == NULL) {
+            printf("==> Aucune victime associee a ce vehicule.\n");
+        } 
+        
+        else {
+            Victime* vict = v->victimes;
+            int num_victime = 1;
+            while (vict != NULL) {
+                printf("    - Victime %d : %s | Genre : %s | Gravite : %s", num_victime++, TypeUsager(vict->type_usager), TypeGenre(vict->genre), TypeDegat(vict->type_degat));
+                if (vict->annee_naiss > 0) {
+                    int age = acc->annee - vict->annee_naiss;
+                    printf(" | Naissance : %d (age ~%d ans)", vict->annee_naiss, age);
+                } else {
+                    printf(" | Naissance inconnue !!!");
+                }
+                printf("\n");
+                vict = vict->suivant;
+            }
+        }
+        v = v->suivant;
+    }
 }
 
 
 int main() {
 
-    FILE* fichier = fopen(argv[1], "r");
+    FILE* fichier = fopen(argv[2], "r");
     if (fichier == NULL) {
         printf("\nErreur dans l'ouverture du fichier\n");
         exit(10);
