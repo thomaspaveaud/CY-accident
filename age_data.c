@@ -170,6 +170,8 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
     Chainon *p1=pliste;
     while(p1!=NULL){
 		printf("\nPour les personne de %d ans :");
+		int total_victime=0;
+		int victime_filtree=0;
 		while(p1->elmt!=NULL){
 			total_victime++;
 			if (filtre_genre==p1->elmt->genre){
