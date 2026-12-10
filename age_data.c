@@ -188,20 +188,18 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 	int total_victime;
 	int victime_filtree;
 	int tranche_age;
-	int conteur;
 	float pourcentage;
     Chainon *p1=pliste;
     do{//demande la taille de la tranche d'age
 		printf("Choississer la tailles des tranche d'age que vous vouler entre 1 et 100\n");
 		tranche_age=verifint();
 	}while (tranche_age <1 || tranche_age >100 );
-	conteur=tranche_age;
     while(p1!=NULL){//parcours la liste chainnee (chainon)
-    	int age_debut=0;
+    	int age_debut=p1->age;
     	total_victime=0;
     	victime_filtree=0;
-    	conteur=tranche_age;
-		while(conteur>0 && p1!=NULL && p1->age<age_debut+tranche_age){
+    	printf("\nPour les personne entre %d ans et %d ans:",age_debut,age_debut+tranche_age);
+		while(p1!=NULL && p1->age<age_debut+tranche_age){
 			Chainon_age *p_age=p1->elmt;
 			while(p_age!=NULL){//parcours la liste chainnee (chainon_age)
 				total_victime++;
@@ -209,12 +207,11 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 					if (filtre_type==p_age->type || filtre_type==0){
 						victime_filtree++;
 					}
-					conteur--;
-					p_age=p_age->suivant;
+					
 				}
-				p1=p1->suivant;
+			p_age=p_age->suivant;		
 			}
-			printf("\nPour les personne entre %d ans et %d ans:",p1->age,p1->age+tranche_age);
+		p1=p1->suivant;
 		}
 		if(total_victime>0){
 			pourcentage=((float)victime_filtree/total_victime)*100.0f;
