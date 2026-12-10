@@ -1,11 +1,12 @@
 #include "age_data.h"
 
-Chainon * creationChainon(int age_victime){//creer un chainon qui contient un age et une liste chainee
+Chainon * creationChainon(int age_victime, Chainon_age liste){//creer un chainon qui contient un age et une liste chainee
 	Chainon *n = malloc(sizeof(Chainon));
 	if (n == NULL){
 		exit(1);
 	}
 	n->age = age_victime;
+	n->
 	n->suivant = NULL;
 	return n;
 }
@@ -13,8 +14,8 @@ Chainon * creationChainon(int age_victime){//creer un chainon qui contient un ag
 
 
 
-Chainon_age creerInfoVictime(int genre_victime,int type_victime){//creer un chainon qui contient le genre et le type de la victime
-	Chainon *n = malloc(sizeof(Chainon));
+Chainon_age creerChainonAge(int genre_victime,int type_victime){//creer un chainon qui contient le genre et le type de la victime
+	Chainon_age *n = malloc(sizeof(Chainon_age));
 	if (n == NULL){
 		exit(1);
 	}
@@ -103,7 +104,7 @@ Chainon * remplirListe(Chainon * liste){
 	fgets(debut,999,f);
 	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &b, &c, &d, &type, &g, &genre, &naissance, &j) == 9){//parcours le fichier jusqu'a la fin
 		if (liste == NULL){ //si la liste chainee n'existe pas on la cree et on incremente l'infoAge correspondant
-			InfoAge a=creerInfoAge(annee,naissance);
+			Chainon_age *a=creerInfoVictime(genre,type);
 			liste = creationChainon(a);
 			liste->elmt=incrementerInfoAge(creerInfoAge(annee,naissance),type,genre);
 			
