@@ -152,9 +152,6 @@ Chainon * remplirListe(Chainon * liste){
 			}
 		}
 	}
-	printf(" \n-------------------\n");
-	filtre(liste);
-	printf(" \n-------------------\n");
 	
 	//scanf("%d",&test);
 	}
@@ -170,11 +167,11 @@ void filtre(Chainon *pliste){//demande les filtre voulue à l'utilisateur
 	int filtre_type;
 	int filtre_genre;
 	do{
-		printf("Tapez 0 pour pas de filtre sur le genre 1 pour un filtre sur les hommes, 2 pour un filtre sur les femmes ,3 pour un filtre sur les non renseignes");
+		printf("Tapez 0 pour pas de filtre sur le genre 1 pour un filtre sur les hommes, 2 pour un filtre sur les femmes ,3 pour un filtre sur les non renseignes\n");
 		filtre_genre=verifint();
 	}while (filtre_genre != 1 && filtre_genre != 2 && filtre_genre != 3 && filtre_genre !=0 );
 	do{
-		printf("Tapez 0 pour pas de filtre sur le type 1 pour un filtre sur les conducteurs, 2 pour un filtre sur les passagers ,3 pour un filtre sur les pietons");
+		printf("Tapez 0 pour pas de filtre sur le type 1 pour un filtre sur les conducteurs, 2 pour un filtre sur les passagers ,3 pour un filtre sur les pietons\n");
 		filtre_type=verifint();
 	}while (filtre_type != 1 && filtre_type != 2 && filtre_type != 3 && filtre_type !=0 );
 	afficheFiltre(pliste,filtre_genre,filtre_type);
@@ -186,17 +183,18 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 	float pourcentage;
     Chainon *p1=pliste;
     while(p1!=NULL){
+    		Chainon_age *p_age=p1->elmt;
 		printf("\nPour les personne de %d ans :");
 		total_victime=0;
 		victime_filtree=0;
-		while(p1->elmt!=NULL){
+		while(p_age!=NULL){
 			total_victime++;
-			if (filtre_genre==p1->elmt->genre || filtre_genre==0){
-				if (filtre_type==p1->elmt->type || filtre_type==0){
+			if (filtre_genre==p_age->genre || filtre_genre==0){
+				if (filtre_type==p_age->type || filtre_type==0){
 					victime_filtree++;
 				}
 			}
-			p1->elmt=p1->elmt->suivant;
+			p_age=p_age->suivant;
 		}
 		pourcentage=victime_filtree/total_victime;
 		printf("il ya %04f %", &pourcentage);
@@ -258,6 +256,7 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){
 				}
 				break;
 		}
+		printf("\n");
         p1=p1->suivant;
     }
 }
@@ -272,6 +271,9 @@ Fonction main temporaire pour tester le code.
 int main(){
 	Chainon *pliste=NULL;
 	pliste=remplirListe(pliste);
+	printf(" \n-------------------\n");
+	filtre(pliste);
+	printf(" \n-------------------\n");
 	//afficheListe(pliste);
 	//FILE *f=fopen("fichier_test.txt", "r");
 	//fclose(f);
