@@ -26,62 +26,7 @@ Chainon_age * creerChainonAge(int genre_victime,int type_victime){//creer un cha
 }
 
 
-/**
-Incrémente une structure InfoAge avec le genre et le type de personne, puis la retourne.
-Paramètres: info, type, genre
 
-InfoAge incrementerInfoAge(InfoAge info, int type, int genre){
-	//incremente le type
-	switch(type){
-		case (1):
-			info.nb_conducteur++;
-			break;
-		case (2):
-			info.nb_passager++;
-			break;
-		case (3):
-			info.nb_pieton++;
-			break;
-	}
-
-	//incremente le genre
-	switch(genre){
-		case (1):
-			info.nb_homme++;
-			break;
-		case (2):
-			info.nb_femme++;
-			break;
-		default:
-			info.nb_genre_inconnu++;
-			break;
-	}
-	
-	return info;
-}
-
-**/
-
-
-/*
-Chainon* insertInfoAge(int annee, int naissance, Chainon *liste){
-	Chainon *n=creationChainon(creerInfoAge(annee,naissance));
-	Chainon *p1=liste;
-	Chainon *p=liste;
-	while (p1->suivant!=NULL && p1->suivant->elmt.age < n->elmt.age){
-		p1=p1->suivant;
-	}
-	if (p1->suivant!=NULL){
-		p=p1->suivant;
-		p1->suivant=n;
-		n=p;
-	}
-	else{
-		p1->suivant=n;
-	}
-		return liste;
-}
-*/
 /**
 Lit le fichier, remplit la liste fournie avec les données et la renvoie.
 Paramètres: liste (la liste dynamique qu'on va remplir)
