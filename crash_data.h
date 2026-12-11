@@ -1,3 +1,4 @@
+#ifndef CRASH_DATA_H
 #define  CRASH_DATA_H
 #include <stdlib.h>
 #include <stdio.h>
@@ -57,3 +58,6 @@ void libererAVL(Accident* a);
 int estUnNombre(char* s);
 int lireEntier(char* s);
 Accident* chargerAVL(FILE* fichier);
+
+
+#endif
