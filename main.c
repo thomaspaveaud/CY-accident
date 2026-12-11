@@ -59,9 +59,44 @@ int main(int argc, char *argv[]){
 	}
 	
 	else if (0 == strcmp(argv[1],"CRASH_DATA")){
-	/* Il faut remplir avec le main qui permet de lancer le mode "CRASH_DATA"*/
-	
+		printf("\nBonjour, vous venez d'arriver dans le mode 'CRASH_DATA'.\n");
+		int continuer = 1;
+    		while (continuer) {
+        		int annee = 0;
+        		int collision_id = 0;
+			//Premiere boucle qui permet de chercher un accidnet par année
+        		printf("\n--- Nouvelle recherche d'accident ---\n");
+        		printf("\nQuelle est l'année de l'accident que vous recherché\n");
+        		annee = verifint();
+        		while (annee < 2005 || annee >2024) {
+            			printf("\nLes accident sont entre 2005 et 2024 veuillez resaisir une année\n");
+            			annee = verifint();
+        		}
+        		//Deuxième boucle qui permet de rechercher un accidnet par numéro
+        		printf("\nQuelle est le numéro de l'accident que vous recherché\n");
+        		int maxId = maxCollisionIdPourAnnee(racine, annee);
+        		collision_id = verifint();
+        		while (collision_id <= 0 || collision_id > maxId) {
+            			printf("\nLes accident sont entre 0 et %d veuillez resaisir une année\n", maxId);
+            			collision_id = verifint();
+        		}
+
+        		Accident* trouve = rechercheAVL(racine, annee, collision_id);
+        		afficherAccident(trouve);
+        		int reponse = -1;
+        		while (reponse != 0 && reponse != 1) {
+        			printf("\n1. Continué vers la recherhce d'un nouvelle accident\n2. Sortir du mode \n");
+            			reponse = verifint();
+            			if (reponse == 2){
+            				reponse = 0;
+            			}
+        		}
+        		continuer = reponse;
+    		}
+		libererAVL(racine);
+		printf("\nAu revoir !\n");
 	}
+	
 	
 	printf("\n\n");
 	affiche_ascii_art("ascii_art_noel.txt");

@@ -1,4 +1,21 @@
 #include "crash_data.h"
+int verifint(){
+	/**
+	Demande à l'utilisateur de saisir un entier, s'assure de la validité de la saisie puis le renvoie.
+	Paramètres: Aucun
+	**/
+    int d=0;
+    char c;
+    while(1){
+        if(scanf("%d%c", &d, &c) == 2 && c ==  '\n' ){ 
+            return d;
+        }
+        else{
+            printf("L'entree n'est pas valide, tape un entier :\n");
+            while ((c = getchar()) !=  '\n'  && c != EOF);
+        }
+    }
+}
 
 Accident* creerAccident(int annee, int collision_id) {
     /*creation d'un noeud de AVL accident*/
@@ -522,10 +539,24 @@ void afficherAccident(Accident* acc) {
     }
 }
 
+int maxCollisionIdPourAnnee(Accident* a, int annee) {
+    if (a== NULL){
+    	return -1;
+    }
+    int maxGauche = maxCollisionIdPourAnnee(a->fg, annee);
+    int maxDroite = maxCollisionIdPourAnnee(a->fd, annee);
+    int maxCourant = -1;
+    if (a->annee == annee) {
+        maxCourant = a->info_accident;
+    }
+
+    int res = max3(maxCourant, maxGauche, maxDroite);
+    return res;
+}
+
 
 int main() {
-
-    FILE* fichier = fopen(argv[2], "r");
+    FILE* fichier = fopen("cy_crash_tech_big_shuffled.csv", "r");
     if (fichier == NULL) {
         printf("\nErreur dans l'ouverture du fichier\n");
         exit(10);
@@ -539,28 +570,38 @@ int main() {
     while (continuer) {
         int annee = 0;
         int collision_id = 0;
-
+	//Premiere boucle qui permet de chercher un accidnet par année
         printf("\n--- Nouvelle recherche d'accident ---\n");
-        if (!lireEntierSecurise("Annee de l'accident (ex: 2005) : ", &annee)) {
-            continue;
+        printf("\nQuelle est l'année de l'accident que vous recherché\n");
+        annee = verifint();
+        while (annee < 2005 || annee >2024) {
+            printf("\nLes accident sont entre 2005 et 2024 veuillez resaisir une année\n");
+            annee = verifint();
         }
-        if (!lireEntierSecurise("Identifiant de collision (collision_id) : ", &collision_id)) {
-            continue;
+        //Deuxième boucle qui permet de rechercher un accidnet par numéro
+        printf("\nQuelle est le numéro de l'accident que vous recherché\n");
+        int maxId = maxCollisionIdPourAnnee(racine, annee);
+        collision_id = verifint();
+        while (collision_id <= 0 || collision_id > maxId) {
+            printf("\nLes accident sont entre 0 et %d veuillez resaisir une année\n", maxId);
+            collision_id = verifint();
         }
 
         Accident* trouve = rechercheAVL(racine, annee, collision_id);
         afficherAccident(trouve);
 
         int reponse = -1;
+        
         while (reponse != 0 && reponse != 1) {
-            if (!lireEntierSecurise("\nRechercher un autre accident ? (1 = oui, 0 = quitter) : ", &reponse)) {
-                reponse = -1;
+            printf("\n1. Continué vers la recherhce d'un nouvelle accident\n2. Sortir du mode \n");
+            reponse = verifint();
+            if (reponse == 2){
+            	reponse = 0;
             }
         }
         continuer = reponse;
     }
 
     libererAVL(racine);
-    printf("\nMemoire liberee proprement. Au revoir !\n");
-    return EXIT_SUCCESS;
+    printf("\nAu revoir !\n");
 }
