@@ -266,6 +266,5 @@ int main(){
 	filtre(pliste);
 	printf(" \n-------------------\n");
 	libererListe(pliste);
-	pliste=NULL;
 	return 0;
 }
