@@ -255,16 +255,3 @@ void libererListe(Chainon *liste) {//libere la liste chainee
     }
 }
 
-/**
-A SUPPRIMER
-Fonction main temporaire pour tester le code.
-**/
-int main(){
-	Chainon *pliste=NULL;
-	pliste=remplirListe(pliste, argv[2]);
-	printf(" \n-------------------\n");
-	filtre(pliste);
-	printf(" \n-------------------\n");
-	libererListe(pliste);
-	return 0;
-}
