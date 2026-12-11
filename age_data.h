@@ -21,7 +21,7 @@ typedef struct chainon {//chainon d'une liste chainée contenant une liste chain
 Chainon * creationChainon(int age_victime, Chainon_age * liste);
 Chainon_age * creerChainonAge(int genre_victime,int type_victime);
 int verifint();
-Chainon * remplirListe(Chainon * liste);
+Chainon * remplirListe(Chainon * liste,  char * fichier);
 void filtre(Chainon *pliste);
 void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type);
 int main(); // A SUPPRIMER (fonction main temporaire pour tester le code)
