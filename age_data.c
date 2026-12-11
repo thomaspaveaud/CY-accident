@@ -26,13 +26,6 @@ Chainon_age * creerChainonAge(int genre_victime,int type_victime){//creer un cha
 }
 
 
-
-/**
-Lit le fichier, remplit la liste fournie avec les données et la renvoie.
-Paramètres: liste (la liste dynamique qu'on va remplir)
-**/
-
-
 int verifint(){
 	/**
 	Demande à l'utilisateur de saisir un entier, s'assure de la validité de la saisie puis le renvoie.
@@ -51,16 +44,16 @@ int verifint(){
     }
 }
 
-Chainon * remplirListe(Chainon * liste){
+Chainon * remplirListe(Chainon * liste, char * fichier){// renvoie une liste chainee contenant des liste chainee de victime du meme age
 
 	// ***** Initialisation des variables *****
 	int test;
 	int annee,b,c,d,type,g,genre,naissance,j; 
 	Chainon *p=liste;
-
+	
 	// *****Lecture du fichier et enregistrement des données dans la liste *****
 	
-	FILE *f=fopen("cy_crash_tech_big_shuffled.csv", "r");
+	FILE *f=fopen(fichier, "r");
 	if(f == NULL){
 		exit(1);
 	}
@@ -108,7 +101,7 @@ Chainon * remplirListe(Chainon * liste){
 			}
 		}
 	}
-	return liste;
+	return liste; 
 }
 
 
@@ -268,7 +261,7 @@ Fonction main temporaire pour tester le code.
 **/
 int main(){
 	Chainon *pliste=NULL;
-	pliste=remplirListe(pliste);
+	pliste=remplirListe(pliste, argv[2]);
 	printf(" \n-------------------\n");
 	filtre(pliste);
 	printf(" \n-------------------\n");
