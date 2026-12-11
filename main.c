@@ -50,8 +50,13 @@ int main(int argc, char *argv[]){
 	
 	
 	else if (0 == strcmp(argv[1],"AGE_DATA")){
-	/* Il faut remplir avec le main qui permet de lancer le mode "AGE_DATA"*/
-	
+		Chainon *pliste=NULL;
+		pliste=remplirListe(pliste, argv[2]);
+		printf(" \n-------------------\n");
+		filtre(pliste);
+		printf(" \n-------------------\n");
+		libererListe(pliste);
+		pliste=NULL;
 	}
 	
 	else if (0 == strcmp(argv[1],"CRASH_DATA")){
