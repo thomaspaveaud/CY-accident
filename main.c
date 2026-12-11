@@ -1,4 +1,6 @@
 #include "Year_Data.h"
+#include "age_data.h"
+#include "crash_data.h"
 
 void affiche_ascii_art(char * nom_fichier){
 	/*Cet fonction permet d'affiche les ASCII ART*/
@@ -50,21 +52,29 @@ int main(int argc, char *argv[]){
 	
 	
 	else if (0 == strcmp(argv[1],"AGE_DATA")){
-	while(continuer==1){
-		Chainon *pliste=NULL;
-		pliste=remplirListe(pliste);
-		printf(" \n-------------------\n");
-		filtre(pliste);
-		printf(" \n-------------------\n");
-		libererListe(pliste);
-	    	do {//demande si l'utilisateur veut continuer
-			printf("Voulez vous continuer? \n Taper 1 pour oui ou 0 pour non\n");
-			continuer = verifint();
-		} while (continuer!=0 && continuer!=1);
-	}
+		while(continuer==1){
+			Chainon *pliste=NULL;
+			pliste=remplirListe(pliste);
+			printf(" \n-------------------\n");
+			filtre(pliste);
+			printf(" \n-------------------\n");
+			libererListe(pliste);
+	    		do {//demande si l'utilisateur veut continuer
+				printf("Voulez vous continuer? \n Taper 1 pour oui ou 0 pour non\n");
+				continuer = verifint();
+			} while (continuer!=0 && continuer!=1);
+		}
 	}
 	
 	else if (0 == strcmp(argv[1],"CRASH_DATA")){
+		FILE* fichier = fopen(argv[2], "r");
+    		if (fichier == NULL) {
+        		exit(10);
+    		}
+
+		Accident* racine = chargerAVL(fichier);
+		fclose(fichier);
+		
 		printf("\nBonjour, vous venez d'arriver dans le mode 'CRASH_DATA'.\n");
 		int continuer = 1;
     		while (continuer) {

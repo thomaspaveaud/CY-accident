@@ -1,18 +1,7 @@
 #include "Year_Data.h"
 
 
-int max(int a, int b){
-	/**
-	Renvoie le max entre deux entiers.
-	Paramètres: a et b (les deux entiers à comparer)
-	**/	
-	if (a >= b){
-		return a;
-	}
-	else{
-		return b;
-	}
-}
+
 
 
 int verifint(){

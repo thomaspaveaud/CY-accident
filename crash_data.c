@@ -1,21 +1,5 @@
 #include "crash_data.h"
-int verifint(){
-	/**
-	Demande à l'utilisateur de saisir un entier, s'assure de la validité de la saisie puis le renvoie.
-	Paramètres: Aucun
-	**/
-    int d=0;
-    char c;
-    while(1){
-        if(scanf("%d%c", &d, &c) == 2 && c ==  '\n' ){ 
-            return d;
-        }
-        else{
-            printf("L'entree n'est pas valide, tape un entier :\n");
-            while ((c = getchar()) !=  '\n'  && c != EOF);
-        }
-    }
-}
+
 
 Accident* creerAccident(int annee, int collision_id) {
     /*creation d'un noeud de AVL accident*/
@@ -246,33 +230,7 @@ void ajouterVictime(Voiture* v, int annee_naiss, int type_usager, int genre, int
 
 
 
-int estUnNombre(char* s) {
-    /* Renvoie 1 si s est un nombre entier, 0 sinon.*/
-    int i = 0;
-    if (s[0] == '-') { // dans le cas d'un nombre négatif
-        i = 1;
-    }
-    if (s[i] == '\0') {
-        return 0;
-    }
-    while (s[i] != '\0') {
-        if (s[i] < '0' || s[i] > '9') {
-            return 0;
-        }
-        i++;
-    }
-    return 1;
-}
 
-
-
-int lireEntier(char* s) {
-    /* Pour les champs facultatifs : la valeur si c'est un nombre, -1 sinon */
-    if (estUnNombre(s)) {
-        return atoi(s); // atoi est une fonction qui convertit une chaîne de caractère en entier
-    }
-    return -1;
-}
 
 
 
@@ -322,29 +280,17 @@ Accident* chargerAVL(FILE* fichier) {
         }
 
         /*
-            Vérifications des variables annee, collision_id et vehicule_id 
-        */
-        if (!estUnNombre(champs[0]) || !estUnNombre(champs[1])) {
-            printf("Erreur ligne %d : annee ou collision_id invalide\n", num_ligne);
-            exit(3);
-        }
-        if (champs[2][0] == '\0' || strlen(champs[2]) > 3) {
-            printf("Erreur ligne %d : vehicule_id invalide\n", num_ligne);
-            exit(3);
-        }
-
-        /*
             On lit les variables de la ligne et les mets dans le bon type 
         */
         int annee = atoi(champs[0]); // atoi est une fonction qui convertit une chaîne de caractères en entier
         int collision_id = atoi(champs[1]);
         char* id_voiture = champs[2];
         // champs[3] (location) ne sert pas pour CRASH_DATA
-        int type_usager = lireEntier(champs[4]);
-        int type_degat = lireEntier(champs[5]);
-        int genre = lireEntier(champs[6]);
-        int annee_naiss = lireEntier(champs[7]);
-        int trajet = lireEntier(champs[8]);
+        int type_usager = atoi(champs[4]);
+        int type_degat = atoi(champs[5]);
+        int genre = atoi(champs[6]);
+        int annee_naiss = atoi(champs[7]);
+        int trajet = atoi(champs[8]);
 
         if (annee < 2005 || annee > 2024) { // on ignore la ligne car c'est hors de la période étudiée
             continue;
@@ -555,53 +501,4 @@ int maxCollisionIdPourAnnee(Accident* a, int annee) {
 }
 
 
-int main() {
-    FILE* fichier = fopen("cy_crash_tech_big_shuffled.csv", "r");
-    if (fichier == NULL) {
-        printf("\nErreur dans l'ouverture du fichier\n");
-        exit(10);
-    }
-    Accident* racine = chargerAVL(fichier);
-    fclose(fichier);
 
-    printf("\nBonjour, vous venez d'arriver dans le mode 'CRASH_DATA'.\n");
-
-    int continuer = 1;
-    while (continuer) {
-        int annee = 0;
-        int collision_id = 0;
-	//Premiere boucle qui permet de chercher un accidnet par année
-        printf("\n--- Nouvelle recherche d'accident ---\n");
-        printf("\nQuelle est l'année de l'accident que vous recherché\n");
-        annee = verifint();
-        while (annee < 2005 || annee >2024) {
-            printf("\nLes accident sont entre 2005 et 2024 veuillez resaisir une année\n");
-            annee = verifint();
-        }
-        //Deuxième boucle qui permet de rechercher un accidnet par numéro
-        printf("\nQuelle est le numéro de l'accident que vous recherché\n");
-        int maxId = maxCollisionIdPourAnnee(racine, annee);
-        collision_id = verifint();
-        while (collision_id <= 0 || collision_id > maxId) {
-            printf("\nLes accident sont entre 0 et %d veuillez resaisir une année\n", maxId);
-            collision_id = verifint();
-        }
-
-        Accident* trouve = rechercheAVL(racine, annee, collision_id);
-        afficherAccident(trouve);
-
-        int reponse = -1;
-        
-        while (reponse != 0 && reponse != 1) {
-            printf("\n1. Continué vers la recherhce d'un nouvelle accident\n2. Sortir du mode \n");
-            reponse = verifint();
-            if (reponse == 2){
-            	reponse = 0;
-            }
-        }
-        continuer = reponse;
-    }
-
-    libererAVL(racine);
-    printf("\nAu revoir !\n");
-}

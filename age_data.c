@@ -26,23 +26,7 @@ Chainon_age * creerChainonAge(int genre_victime,int type_victime){//creer un cha
 }
 
 
-int verifint(){
-	/**
-	Demande à l'utilisateur de saisir un entier, s'assure de la validité de la saisie puis le renvoie.
-	Paramètres: Aucun
-	**/
-    int d=0;
-    char c;
-    while(1){
-        if(scanf("%d%c", &d, &c) == 2 && c ==  '\n' ){ 
-            return d;
-        }
-        else{
-            printf("L'entree n'est pas valide, tape un entier :\n");
-            while ((c = getchar()) !=  '\n'  && c != EOF);
-        }
-    }
-}
+
 
 Chainon * remplirListe(Chainon * liste, char * fichier){// renvoie une liste chainee contenant des liste chainee de victime du meme age
 
@@ -254,4 +238,3 @@ void libererListe(Chainon *liste) {//libere la liste chainee
         liste = temp;
     }
 }
-

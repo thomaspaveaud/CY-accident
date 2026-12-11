@@ -1,8 +1,9 @@
+#ifndef AGE_DATA_H
+#define AGE_DATA_H
 #include<stdio.h>
 #include<stdlib.h>
-/**
-Structure qui contient l'âge, le genre et le type d'une personne.
-**/
+#include<string.h>
+
 
 typedef struct chainon_age {//chainon d'une liste chainée contenant un Infoage
     int genre;
@@ -24,4 +25,9 @@ int verifint();
 Chainon * remplirListe(Chainon * liste,  char * fichier);
 void filtre(Chainon *pliste);
 void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type);
-int main(); // A SUPPRIMER (fonction main temporaire pour tester le code)
+void libererListe(Chainon *liste);
+void libererListeAge(Chainon_age *liste_age);
+
+
+
+#endif

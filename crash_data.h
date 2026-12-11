@@ -55,9 +55,24 @@ void libererVoitures(Voiture* v);
 void libererAVL(Accident* a);
 
 // Fonctions pour remplir l'AVL
-int estUnNombre(char* s);
-int lireEntier(char* s);
 Accident* chargerAVL(FILE* fichier);
+
+int verifint();
+int max(int a, int b);
+int min(int a, int b);
+int max3(int a, int b, int c);
+int min3(int a, int b, int c);
+
+int compterVictimesVoiture(Voiture* v);
+int compterVoituresAccident(Accident* acc, int* total_victimes);
+void parcourirAVL(Accident* a, int* nb_accidents, int* nb_voitures, int* nb_victimes);
+int maxCollisionIdPourAnnee(Accident* a, int annee);
+
+char* TypeTrajet(int trajet);
+char* TypeUsager(int type_usager);
+char* TypeGenre(int genre);
+char* TypeDegat(int type_degat);
+void afficherAccident(Accident* acc);
 
 
 #endif
