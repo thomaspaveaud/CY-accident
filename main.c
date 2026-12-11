@@ -50,12 +50,18 @@ int main(int argc, char *argv[]){
 	
 	
 	else if (0 == strcmp(argv[1],"AGE_DATA")){
+	while(continuer==1){
 		Chainon *pliste=NULL;
-		pliste=remplirListe(pliste, argv[2]);
+		pliste=remplirListe(pliste);
 		printf(" \n-------------------\n");
 		filtre(pliste);
 		printf(" \n-------------------\n");
 		libererListe(pliste);
+	    	do {//demande si l'utilisateur veut continuer
+			printf("Voulez vous continuer? \n Taper 1 pour oui ou 0 pour non\n");
+			continuer = verifint();
+		} while (continuer!=0 && continuer!=1);
+	}
 	}
 	
 	else if (0 == strcmp(argv[1],"CRASH_DATA")){
