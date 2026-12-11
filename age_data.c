@@ -85,6 +85,7 @@ Chainon * remplirListe(Chainon * liste, char * fichier){// renvoie une liste cha
 			}
 		}
 	}
+	fclose(f);
 	return liste; 
 }
 
@@ -134,7 +135,9 @@ void afficheFiltre(Chainon *pliste,int filtre_genre,int filtre_type){//avec la t
 			borne_debut = borne_fin + 1;
 			borne_fin = borne_debut + tranche_age - 1;
 		}
-
+		if (p1 == NULL) {
+			break;
+		}
 		total_victime = 0;
 		victime_filtree = 0;
 		printf("\nPour les personnes entre %d ans et %d ans : ", borne_debut, borne_fin);
