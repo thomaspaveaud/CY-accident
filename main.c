@@ -56,7 +56,6 @@ int main(int argc, char *argv[]){
 		filtre(pliste);
 		printf(" \n-------------------\n");
 		libererListe(pliste);
-		pliste=NULL;
 	}
 	
 	else if (0 == strcmp(argv[1],"CRASH_DATA")){
