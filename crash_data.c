@@ -285,7 +285,6 @@ Accident* chargerAVL(FILE* fichier) {
         int annee = atoi(champs[0]); // atoi est une fonction qui convertit une chaîne de caractères en entier
         int collision_id = atoi(champs[1]);
         char* id_voiture = champs[2];
-        // champs[3] (location) ne sert pas pour CRASH_DATA
         int type_usager = atoi(champs[4]);
         int type_degat = atoi(champs[5]);
         int genre = atoi(champs[6]);
@@ -360,7 +359,8 @@ int compterVoituresAccident(Accident* acc, int* total_victimes) {
 }
 
 void parcourirAVL(Accident* a, int* nb_accidents, int* nb_voitures, int* nb_victimes) {
-    if (a == NULL) {
+    //cet fonction permet de ce deplacé dans l'AVL pour le remplire 
+	if (a == NULL) {
         exit(11);
     }
     parcourirAVL(a->fg, nb_accidents, nb_voitures, nb_victimes);
@@ -377,7 +377,10 @@ void parcourirAVL(Accident* a, int* nb_accidents, int* nb_voitures, int* nb_vict
     parcourirAVL(a->fd, nb_accidents, nb_voitures, nb_victimes);
 }
 
+
+
 char * TypeTrajet(int trajet){
+	//Cet fonction et les trois suivant prennent en paramètre un entier et renvoie le type : de blessure, trajet, sexe ou role dans l'accident associé a l'entier sous forme de chaine de caractère pour l'affiché dans afficherAccident
 	switch (trajet) {
         case 1: 
         	return "Domicile - travail";
@@ -432,7 +435,7 @@ char* TypeGenre(int genre) {
 }
 
 char* TypeDegat(int type_degat) {
-    switch (type_degat) {
+	switch (type_degat) {
         case 1: 
             return "Indemne";
             break;
@@ -451,7 +454,8 @@ char* TypeDegat(int type_degat) {
 }
 
 void afficherAccident(Accident* acc) {
-    if (acc == NULL) {
+    //cet fonction affiche de manière belle et lisible les données d'un accident 
+	if (acc == NULL) {
         printf("\nAucun accident trouve pour cette annee et cet identifiant.\n");
         exit(13);
     }
@@ -486,7 +490,8 @@ void afficherAccident(Accident* acc) {
 }
 
 int maxCollisionIdPourAnnee(Accident* a, int annee) {
-    if (a== NULL){
+    //cet fonction permet de renvoyer l'ID du derniée accident d'une année 
+	if (a== NULL){
     	return -1;
     }
     int maxGauche = maxCollisionIdPourAnnee(a->fg, annee);
